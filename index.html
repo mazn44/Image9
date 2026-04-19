@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#B11216">
+<title>دليل المحتوى | معرض إيفان — Ivan Content Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Outfit:wght@300;400;600;700;800;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ==========================================================
+   ROOT VARIABLES
+========================================================== */
+:root {
+  --red: #B11216;
+  --red2: #e01c22;
+  --gold: #D4AF37;
+  --gold2: #FFE066;
+  --blue: #1a56db;
+  --green: #10B981;
+  --purple: #7C3AED;
+  --orange: #F59E0B;
+
+  --bg: #080c14;
+  --bg2: #0d1220;
+  --bg3: #111827;
+  --surf: rgba(13,18,32,.96);
+  --surf2: rgba(17,24,39,.94);
+  --glass: rgba(255,255,255,.03);
+  --glass2: rgba(255,255,255,.06);
+  --border: rgba(255,255,255,.06);
+  --border2: rgba(255,255,255,.12);
+  --border3: rgba(177,18,22,.25);
+
+  --text: #f0f4ff;
+  --text2: #8899b8;
+  --text3: #3d4f6e;
+  --text4: #c8d4e8;
+
+  --card-sh: 0 24px 64px rgba(0,0,0,.6);
+  --red-sh: 0 8px 32px rgba(177,18,22,.35);
+  --gold-sh: 0 8px 32px rgba(212,175,55,.3);
+
+  --ease: .3s cubic-bezier(.4,0,.2,1);
+  --ease-back: .5s cubic-bezier(.34,1.56,.64,1);
+  --ease-smooth: .6s cubic-bezier(.16,1,.3,1);
+}
+html:not(.dark) {
+  --bg: #f0f5ff;
+  --bg2: #e8eeff;
+  --bg3: #dce6f8;
+  --surf: rgba(255,255,255,.97);
+  --surf2: rgba(248,252,255,.96);
+  --glass: rgba(255,255,255,.6);
+  --glass2: rgba(255,255,255,.8);
+  --border: rgba(0,0,0,.07);
+  --border2: rgba(0,0,0,.12);
+  --border3: rgba(177,18,22,.2);
+  --text: #0a0f1e;
+  --text2: #4a5a78;
+  --text3: #8899b8;
+  --text4: #2a3a58;
+  --card-sh: 0 16px 48px rgba(0,0,0,.1);
+}
+
+/* ==========================================================
+   RESET
+========================================================== */
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:"Cairo",sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+  transition: background .4s ease, color .4s ease;
+  line-height:1.7;
+}
+a { text-decoration:none; color:inherit; }
+img { display:block; max-width:100%; }
+button { border:none; cursor:pointer; font-family:inherit; }
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--bg2); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--red),var(--gold)); border-radius:99px; }
+
+/* ==========================================================
+   KEYFRAMES
+========================================================== */
+@keyframes float3d {
+  0%,100%  { transform:translateY(0) rotateX(0deg) rotateZ(0deg); }
+  33%      { transform:translateY(-12px) rotateX(3deg) rotateZ(1deg); }
+  66%      { transform:translateY(-6px) rotateX(-2deg) rotateZ(-1deg); }
+}
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(177,18,22,.4); }
+  50%     { box-shadow: 0 0 0 16px rgba(177,18,22,0); }
+}
+@keyframes shimmer {
+  to { background-position:200% center; }
+}
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(40px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes rotateSlow {
+  to { transform:rotate(360deg); }
+}
+@keyframes blobDrift {
+  0%,100% { transform:scale(1) translate(0,0); }
+  50%     { transform:scale(1.15) translate(30px,-20px); }
+}
+@keyframes borderFlow {
+  0%   { background-position:0% 50%; }
+  50%  { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+@keyframes ping2 {
+  0%   { transform:scale(1); opacity:.8; }
+  100% { transform:scale(2.5); opacity:0; }
+}
+@keyframes cardEntrance {
+  from { opacity:0; transform:translateY(30px) scale(.97); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes lineGrow {
+  from { width:0; }
+  to   { width:100%; }
+}
+@keyframes fadeSlideRight {
+  from { opacity:0; transform:translateX(20px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes numCount {
+  from { opacity:0; transform:scale(.5); }
+  to   { opacity:1; transform:scale(1); }
+}
+@keyframes gradientPulse {
+  0%,100% { opacity:.7; }
+  50%     { opacity:1; }
+}
+@keyframes waveFloat {
+  0%,100% { transform:translateY(0) scaleX(1); }
+  50%     { transform:translateY(-8px) scaleX(1.02); }
+}
+
+/* ==========================================================
+   AMBIENT BLOBS
+========================================================== */
+.blob {
+  position:fixed; border-radius:50%; pointer-events:none; z-index:0;
+}
+.b1 { width:600px; height:600px; top:-200px; right:-200px; opacity:.06;
+  background:radial-gradient(circle,#B11216,transparent 65%);
+  filter:blur(80px); animation:blobDrift 14s ease-in-out infinite alternate; }
+.b2 { width:500px; height:500px; bottom:-150px; left:-150px; opacity:.04;
+  background:radial-gradient(circle,#D4AF37,transparent 65%);
+  filter:blur(80px); animation:blobDrift 18s ease-in-out infinite alternate-reverse; }
+.b3 { width:350px; height:350px; top:40%; left:30%; opacity:.03;
+  background:radial-gradient(circle,#1a56db,transparent 65%);
+  filter:blur(60px); animation:blobDrift 22s ease-in-out infinite alternate; }
+@media(max-width:600px) { .b1,.b2,.b3 { animation:none; } }
+
+/* ==========================================================
+   CANVAS PARTICLES
+========================================================== */
+#cvs { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.35; }
+html:not(.dark) #cvs { opacity:.1; }
+
+/* ==========================================================
+   TOPBAR
+========================================================== */
+#topbar {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 20px;
+  background: rgba(8,12,20,.88);
+  border-bottom:1px solid var(--border2);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+html:not(.dark) #topbar {
+  background:rgba(240,245,255,.92);
+  border-bottom:1px solid rgba(0,0,0,.08);
+}
+.tb-logo {
+  font-family:"Outfit",sans-serif; font-weight:900;
+  font-size:16px; letter-spacing:-.5px;
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.tb-logo span { font-size:11px; display:block; font-weight:600; opacity:.7; -webkit-text-fill-color:var(--text2); color:var(--text2); }
+.tb-actions { display:flex; align-items:center; gap:8px; }
+.tb-btn {
+  width:38px; height:38px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--glass2); border:1px solid var(--border2);
+  font-size:15px; color:var(--text2); cursor:pointer;
+  transition:all var(--ease); touch-action:manipulation;
+}
+.tb-btn:hover { background:rgba(177,18,22,.15); color:var(--red); transform:scale(1.08); }
+.tb-btn:active { transform:scale(.92); }
+
+/* ==========================================================
+   HERO
+========================================================== */
+#hero {
+  position:relative; z-index:1;
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:100px 20px 60px; text-align:center;
+}
+.hero-inner { max-width:700px; margin:0 auto; }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:7px 18px; border-radius:99px;
+  background:rgba(177,18,22,.1); border:1px solid rgba(177,18,22,.3);
+  font-size:11px; font-weight:700; color:var(--red);
+  margin-bottom:28px; letter-spacing:.06em;
+  animation:pulseGlow 3s ease-in-out infinite;
+}
+.hero-badge i { animation:rotateSlow 4s linear infinite; }
+.hero-title {
+  font-family:"Outfit",sans-serif; font-weight:900;
+  font-size:clamp(36px,9vw,80px);
+  line-height:1.05; letter-spacing:-2px;
+  margin-bottom:12px;
+}
+.hero-title .line1 {
+  display:block;
+  background:linear-gradient(135deg,#fff 20%,#c8d4e8 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+html:not(.dark) .hero-title .line1 {
+  background:linear-gradient(135deg,#0a0f1e 20%,#2a3a58 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.hero-title .line2 {
+  display:block;
+  background:linear-gradient(135deg,var(--red) 0%,var(--gold) 50%,var(--red) 100%);
+  background-size:200%;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  animation:shimmer 4s linear infinite;
+}
+.hero-sub {
+  font-size:clamp(14px,3.5vw,18px); color:var(--text2);
+  margin-bottom:8px; font-weight:500; line-height:1.6;
+}
+.hero-kurd {
+  font-size:12px; color:var(--text3); font-style:italic;
+  margin-bottom:36px;
+}
+.hero-stats {
+  display:flex; justify-content:center; gap:24px; flex-wrap:wrap;
+  margin-bottom:40px;
+}
+.hstat {
+  text-align:center;
+  animation:numCount .6s var(--ease-back) both;
+}
+.hstat:nth-child(2) { animation-delay:.1s; }
+.hstat:nth-child(3) { animation-delay:.2s; }
+.hstat:nth-child(4) { animation-delay:.3s; }
+.hstat-n {
+  font-family:"Outfit",sans-serif; font-weight:900;
+  font-size:clamp(28px,5vw,42px);
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  line-height:1;
+}
+.hstat-l { font-size:11px; color:var(--text3); font-weight:700; margin-top:4px; }
+.hero-scroll {
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  color:var(--text3); font-size:11px;
+}
+.scroll-line {
+  width:1px; height:50px;
+  background:linear-gradient(to bottom,var(--red),transparent);
+  animation:waveFloat 2s ease-in-out infinite;
+}
+
+/* ==========================================================
+   SECTION WRAPPER
+========================================================== */
+.wrap { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:0 20px; }
+
+/* ==========================================================
+   SECTION TITLE
+========================================================== */
+.sec-head { margin-bottom:40px; }
+.sec-tag {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:5px 14px; border-radius:99px;
+  font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  margin-bottom:14px; border:1px solid currentColor;
+}
+.sec-title {
+  font-family:"Outfit",sans-serif; font-weight:900;
+  font-size:clamp(26px,6vw,44px); line-height:1.1;
+  margin-bottom:8px; letter-spacing:-1px;
+}
+.sec-title span {
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.sec-kurd { font-size:11.5px; color:var(--text3); font-style:italic; }
+.sec-divider {
+  height:2px; margin-top:18px; border-radius:99px;
+  background:linear-gradient(90deg,var(--red),var(--gold),transparent);
+  animation:lineGrow 1.2s var(--ease-smooth) both;
+}
+
+/* ==========================================================
+   CARDS BASE
+========================================================== */
+.card {
+  background:var(--surf); border:1px solid var(--border);
+  border-radius:24px; padding:28px; margin-bottom:20px;
+  position:relative; overflow:hidden;
+  box-shadow:var(--card-sh);
+  transition:transform var(--ease), box-shadow var(--ease);
+  opacity:0; transform:translateY(30px);
+}
+.card.vis {
+  animation:cardEntrance .6s var(--ease-smooth) both;
+  opacity:1; transform:none;
+}
+.card:nth-child(2) { animation-delay:.08s; }
+.card:nth-child(3) { animation-delay:.16s; }
+.card:nth-child(4) { animation-delay:.24s; }
+.card:nth-child(5) { animation-delay:.32s; }
+@media(hover:hover) and (pointer:fine) {
+  .card:hover { transform:translateY(-4px) scale(1.01); box-shadow:0 32px 80px rgba(0,0,0,.5); }
+}
+.card::before {
+  content:""; position:absolute;
+  top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,var(--red),var(--gold),var(--red));
+  background-size:200%;
+  animation:shimmer 3s linear infinite;
+}
+.card-icon {
+  width:52px; height:52px; border-radius:16px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; margin-bottom:18px;
+  animation:float3d 5s ease-in-out infinite;
+}
+.card-title {
+  font-family:"Outfit",sans-serif; font-weight:900;
+  font-size:clamp(17px,3.5vw,22px); margin-bottom:6px; line-height:1.2;
+}
+.card-kurd { font-size:11px; color:var(--text3); font-style:italic; margin-bottom:16px; }
+.card-body { font-size:14px; color:var(--text2); line-height:1.85; }
+.card-body strong { color:var(--text); }
+.card-body .highlight {
+  background:rgba(177,18,22,.1); border:1px solid rgba(177,18,22,.2);
+  border-radius:8px; padding:10px 14px; margin:10px 0; display:block;
+  color:var(--text); font-size:13px;
+}
+.card-body .highlight-gold {
+  background:rgba(212,175,55,.08); border:1px solid rgba(212,175,55,.2);
+  border-radius:8px; padding:10px 14px; margin:10px 0; display:block;
+  color:var(--text); font-size:13px;
+}
+.card-body .kurd-note {
+  font-size:11px; color:var(--text3); font-style:italic;
+  padding:6px 0; border-top:1px solid var(--border); margin-top:8px;
+}
+
+/* ==========================================================
+   SECTION SPACER
+========================================================== */
+section { padding:80px 0; position:relative; z-index:1; }
+section:nth-child(even) { background:rgba(13,18,32,.3); }
+html:not(.dark) section:nth-child(even) { background:rgba(220,230,248,.25); }
+
+/* ==========================================================
+   NAV SIDEBAR
+========================================================== */
+#navBtn {
+  position:fixed; bottom:24px; right:20px; z-index:600;
+  width:52px; height:52px; border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; color:#fff;
+  box-shadow:var(--red-sh); cursor:pointer;
+  animation:pulseGlow 3s ease-in-out infinite;
+  transition:transform var(--ease); touch-action:manipulation;
+}
+#navBtn:active { transform:scale(.9); }
+#nav {
+  position:fixed; top:0; left:0; height:100%; width:min(280px,86vw);
+  z-index:700; background:var(--bg3);
+  border-right:1px solid var(--border2);
+  transform:translateX(-100%); transition:transform .3s ease;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+html:not(.dark) #nav { background:#f8fbff; }
+#nav.open { transform:translateX(0); }
+#navOv {
+  position:fixed; inset:0; z-index:699;
+  background:rgba(0,0,0,.5); opacity:0; pointer-events:none;
+  transition:opacity .3s ease;
+}
+#navOv.on { opacity:1; pointer-events:all; }
+.nav-head {
+  padding:20px 18px 14px;
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.nav-brand {
+  font-family:"Outfit",sans-serif; font-weight:900; font-size:15px;
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.nav-close {
+  width:32px; height:32px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(177,18,22,.1); color:var(--red); font-size:13px; cursor:pointer;
+  border:1px solid rgba(177,18,22,.2); transition:all var(--ease);
+  touch-action:manipulation;
+}
+.nav-close:active { background:var(--red); color:#fff; }
+.nav-list { flex:1; overflow-y:auto; padding:12px; }
+.nav-list::-webkit-scrollbar { width:2px; }
+.nav-item {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px; border-radius:12px;
+  font-size:13px; font-weight:700; color:var(--text2);
+  cursor:pointer; transition:all .18s ease;
+  margin-bottom:2px; width:100%; background:none;
+  font-family:"Cairo",sans-serif;
+  touch-action:manipulation;
+}
+.nav-item:active { background:rgba(177,18,22,.12); color:var(--red); }
+.nav-ico {
+  width:32px; height:32px; border-radius:9px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; flex-shrink:0;
+}
+
+/* ==========================================================
+   NUMBERED LIST
+========================================================== */
+.num-list { list-style:none; }
+.num-item {
+  display:flex; gap:16px; padding:16px 0;
+  border-bottom:1px solid var(--border); align-items:flex-start;
+}
+.num-item:last-child { border-bottom:none; }
+.num-badge {
+  width:32px; height:32px; border-radius:10px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Outfit",sans-serif; font-weight:900; font-size:13px;
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  color:#fff; margin-top:2px;
+}
+.num-text { flex:1; font-size:13.5px; line-height:1.8; }
+.num-text strong { color:var(--text); display:block; font-size:14.5px; margin-bottom:3px; }
+.num-kurd { font-size:10.5px; color:var(--text3); font-style:italic; margin-top:4px; }
+
+/* ==========================================================
+   TAG CHIPS
+========================================================== */
+.chip {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:4px 12px; border-radius:99px; font-size:11.5px; font-weight:700;
+  margin:3px;
+}
+.chip-red { background:rgba(177,18,22,.12); border:1px solid rgba(177,18,22,.25); color:#e85c60; }
+.chip-gold { background:rgba(212,175,55,.1); border:1px solid rgba(212,175,55,.25); color:#c9a42e; }
+.chip-green { background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.25); color:#10B981; }
+.chip-blue { background:rgba(26,86,219,.1); border:1px solid rgba(26,86,219,.25); color:#4a90d9; }
+.chip-purple { background:rgba(124,58,237,.1); border:1px solid rgba(124,58,237,.25); color:#9b6ef0; }
+
+/* ==========================================================
+   SCRIPT BLOCK
+========================================================== */
+.script-block {
+  background:var(--surf2); border:1px solid var(--border2);
+  border-radius:18px; padding:20px 22px; margin:14px 0;
+  position:relative; overflow:hidden;
+}
+.script-block::before {
+  content:""; position:absolute; right:0; top:0; bottom:0;
+  width:3px; border-radius:0 99px 99px 0;
+}
+.script-red::before { background:linear-gradient(var(--red),transparent); }
+.script-gold::before { background:linear-gradient(var(--gold),transparent); }
+.script-green::before { background:linear-gradient(var(--green),transparent); }
+.script-blue::before { background:linear-gradient(var(--blue),transparent); }
+.script-label {
+  font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  margin-bottom:10px; display:flex; align-items:center; gap:7px;
+}
+.script-text {
+  font-size:14px; line-height:1.9; color:var(--text);
+  font-style:italic; border-radius:12px;
+  padding:12px 16px;
+  background:rgba(255,255,255,.03);
+  border:1px dashed var(--border2);
+}
+.script-kurd {
+  font-size:11px; color:var(--text3); font-style:italic;
+  margin-top:10px; padding-top:10px;
+  border-top:1px solid var(--border);
+}
+
+/* ==========================================================
+   TABLE STYLED
+========================================================== */
+.styled-table {
+  width:100%; border-collapse:collapse; font-size:13px; margin:16px 0;
+}
+.styled-table thead th {
+  background:linear-gradient(135deg,rgba(177,18,22,.2),rgba(212,175,55,.1));
+  padding:12px 14px; font-weight:800; text-align:right;
+  border-bottom:2px solid var(--border3); color:var(--text);
+  font-size:12px;
+}
+.styled-table tbody tr {
+  border-bottom:1px solid var(--border);
+  transition:background var(--ease);
+}
+.styled-table tbody tr:hover { background:rgba(177,18,22,.05); }
+.styled-table tbody td {
+  padding:11px 14px; color:var(--text2); line-height:1.6;
+  vertical-align:top;
+}
+.styled-table tbody td:first-child { font-weight:800; color:var(--text); }
+.td-kurd { font-size:10px; color:var(--text3); font-style:italic; margin-top:3px; display:block; }
+
+/* ==========================================================
+   SCHEDULE GRID
+========================================================== */
+.sched-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:14px; margin:16px 0;
+}
+.sched-card {
+  background:var(--surf2); border:1px solid var(--border);
+  border-radius:18px; padding:18px; position:relative; overflow:hidden;
+  transition:transform var(--ease);
+}
+@media(hover:hover) {
+  .sched-card:hover { transform:translateY(-3px); }
+}
+.sched-day {
+  font-family:"Outfit",sans-serif; font-weight:900; font-size:11px;
+  text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px;
+  display:flex; align-items:center; gap:7px;
+}
+.sched-num {
+  width:28px; height:28px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:900; font-family:"Outfit",sans-serif;
+  background:linear-gradient(135deg,var(--red),var(--gold)); color:#fff;
+  flex-shrink:0;
+}
+.sched-title { font-weight:800; font-size:14px; margin-bottom:4px; }
+.sched-type {
+  font-size:11px; font-weight:700;
+  padding:2px 10px; border-radius:99px; display:inline-block;
+  background:rgba(177,18,22,.1); color:var(--red); border:1px solid rgba(177,18,22,.2);
+  margin-bottom:8px;
+}
+.sched-teaser {
+  font-size:11.5px; color:var(--text2); font-style:italic;
+  padding:8px 10px; background:var(--glass2);
+  border-radius:10px; border:1px solid var(--border);
+}
+.sched-kurd { font-size:10px; color:var(--text3); font-style:italic; margin-top:6px; }
+
+/* ==========================================================
+   LAW CARDS
+========================================================== */
+.law-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:14px; margin:16px 0;
+}
+.law-card {
+  background:var(--surf2); border:1px solid var(--border);
+  border-radius:18px; padding:20px; position:relative; overflow:hidden;
+  transition:transform var(--ease);
+}
+@media(hover:hover) {
+  .law-card:hover { transform:scale(1.02) translateY(-3px); }
+}
+.law-num {
+  font-family:"Outfit",sans-serif; font-weight:900;
+  font-size:48px; line-height:1; letter-spacing:-2px;
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  margin-bottom:10px; opacity:.4;
+}
+.law-title { font-weight:900; font-size:15px; margin-bottom:6px; }
+.law-body { font-size:12.5px; color:var(--text2); line-height:1.75; }
+.law-kurd { font-size:10px; color:var(--text3); font-style:italic; margin-top:8px; }
+
+/* ==========================================================
+   HERO VIDEO TYPE CARDS
+========================================================== */
+.vtype-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:16px; margin:16px 0;
+}
+.vtype {
+  background:var(--surf); border:1px solid var(--border);
+  border-radius:20px; padding:22px; position:relative; overflow:hidden;
+}
+.vtype-icon {
+  width:44px; height:44px; border-radius:13px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; margin-bottom:14px;
+  animation:float3d 6s ease-in-out infinite;
+}
+.vtype:nth-child(2) .vtype-icon { animation-delay:-2s; }
+.vtype:nth-child(3) .vtype-icon { animation-delay:-4s; }
+.vtype-title { font-weight:900; font-size:15px; margin-bottom:6px; }
+.vtype-kurd { font-size:10.5px; color:var(--text3); font-style:italic; margin-bottom:12px; }
+.vtype-list { list-style:none; }
+.vtype-list li {
+  font-size:12.5px; color:var(--text2); padding:5px 0;
+  border-bottom:1px solid var(--border); display:flex; gap:8px;
+  align-items:flex-start; line-height:1.6;
+}
+.vtype-list li:last-child { border-bottom:none; }
+.vtype-list li::before {
+  content:"▸"; color:var(--red); flex-shrink:0; margin-top:2px;
+}
+
+/* ==========================================================
+   TIMELINE
+========================================================== */
+.timeline { position:relative; padding-right:30px; margin:16px 0; }
+.timeline::before {
+  content:""; position:absolute; right:10px; top:0; bottom:0;
+  width:2px; background:linear-gradient(to bottom,var(--red),var(--gold),transparent);
+}
+.tl-item { position:relative; margin-bottom:28px; }
+.tl-dot {
+  position:absolute; right:-30px; top:6px;
+  width:20px; height:20px; border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  border:3px solid var(--bg);
+  display:flex; align-items:center; justify-content:center;
+}
+.tl-dot::after {
+  content:""; width:6px; height:6px; border-radius:50%;
+  background:#fff; display:block;
+}
+.tl-time {
+  font-family:"Outfit",sans-serif; font-weight:800; font-size:11px;
+  color:var(--gold); margin-bottom:5px; letter-spacing:.05em;
+}
+.tl-title { font-weight:900; font-size:15px; margin-bottom:5px; }
+.tl-body { font-size:13px; color:var(--text2); line-height:1.75; }
+.tl-kurd { font-size:10.5px; color:var(--text3); font-style:italic; margin-top:5px; }
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+footer {
+  position:relative; z-index:1; text-align:center;
+  padding:60px 20px 40px;
+  border-top:1px solid var(--border);
+}
+.footer-logo {
+  font-family:"Outfit",sans-serif; font-weight:900; font-size:28px;
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  margin-bottom:8px;
+}
+.footer-kurd { font-size:12px; color:var(--text3); margin-bottom:24px; font-style:italic; }
+.footer-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:28px; }
+.footer-line {
+  height:1px; background:linear-gradient(90deg,transparent,var(--border2),transparent);
+  margin:24px 0;
+}
+.footer-bottom { font-size:11.5px; color:var(--text3); }
+.footer-bottom strong { color:var(--red); font-family:"Outfit",sans-serif; }
+
+/* ==========================================================
+   SCROLL REVEAL
+========================================================== */
+.rv { opacity:0; transform:translateY(28px); transition:opacity .65s ease, transform .65s ease; }
+.rv.vis { opacity:1; transform:translateY(0); }
+.rv2 { opacity:0; transform:translateX(20px); transition:opacity .5s ease, transform .5s ease; }
+.rv2.vis { opacity:1; transform:translateX(0); }
+
+/* ==========================================================
+   PING DOT
+========================================================== */
+.ping-wrap { position:relative; display:inline-flex; width:10px; height:10px; }
+.ping-ring {
+  position:absolute; inset:0; border-radius:50%;
+  background:var(--green); opacity:.5;
+  animation:ping2 1.5s ease-out infinite;
+}
+.ping-core { position:absolute; inset:2px; border-radius:50%; background:var(--green); }
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+@media(max-width:640px) {
+  .sched-grid { grid-template-columns:1fr; }
+  .law-grid { grid-template-columns:1fr; }
+  .vtype-grid { grid-template-columns:1fr; }
+  .hero-stats { gap:14px; }
+  section { padding:60px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<canvas id="cvs"></canvas>
+<!-- BLOBS -->
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div class="tb-logo">
+    IVAN GUIDE
+    <span>دليل المحتوى — ڕێنمایی ناوەڕۆک</span>
+  </div>
+  <div class="tb-actions">
+    <div class="tb-btn" onclick="toggleTheme()" title="تغيير الثيم">
+      <i class="fa-solid fa-moon" id="moonI"></i>
+      <i class="fa-solid fa-sun" id="sunI" style="display:none"></i>
+    </div>
+    <div class="tb-btn" onclick="openNav()" title="القائمة">
+      <i class="fa-solid fa-list"></i>
+    </div>
+  </div>
+</div>
+
+<!-- NAV OVERLAY -->
+<div id="navOv" onclick="closeNav()"></div>
+
+<!-- NAV SIDEBAR -->
+<nav id="nav">
+  <div class="nav-head">
+    <div class="nav-brand">دليل إيفان</div>
+    <div class="nav-close" onclick="closeNav()"><i class="fa-solid fa-times"></i></div>
+  </div>
+  <div class="nav-list">
+    <button class="nav-item" onclick="goTo('#sec-ayub')">
+      <span class="nav-ico" style="background:rgba(177,18,22,.15);color:#e85c60"><i class="fa-solid fa-star"></i></span>
+      توجيهات أيوب
+    </button>
+    <button class="nav-item" onclick="goTo('#sec-aland')">
+      <span class="nav-ico" style="background:rgba(26,86,219,.15);color:#4a90d9"><i class="fa-solid fa-camera"></i></span>
+      توجيهات ألند
+    </button>
+    <button class="nav-item" onclick="goTo('#sec-camera')">
+      <span class="nav-ico" style="background:rgba(212,175,55,.15);color:#c9a42e"><i class="fa-solid fa-video"></i></span>
+      تقنيات التصوير
+    </button>
+    <button class="nav-item" onclick="goTo('#sec-batching')">
+      <span class="nav-ico" style="background:rgba(16,185,129,.15);color:#10B981"><i class="fa-solid fa-layer-group"></i></span>
+      نظام الباتشينج
+    </button>
+    <button class="nav-item" onclick="goTo('#sec-30plan')">
+      <span class="nav-ico" style="background:rgba(124,58,237,.15);color:#9b6ef0"><i class="fa-solid fa-calendar-days"></i></span>
+      خطة 30 يوم
+    </button>
+    <button class="nav-item" onclick="goTo('#sec-scripts')">
+      <span class="nav-ico" style="background:rgba(239,68,68,.15);color:#ef4444"><i class="fa-solid fa-file-lines"></i></span>
+      سكريبتات جاهزة
+    </button>
+    <button class="nav-item" onclick="goTo('#sec-ideas')">
+      <span class="nav-ico" style="background:rgba(245,158,11,.15);color:#F59E0B"><i class="fa-solid fa-lightbulb"></i></span>
+      أفكار متقدمة
+    </button>
+    <button class="nav-item" onclick="goTo('#sec-laws')">
+      <span class="nav-ico" style="background:rgba(177,18,22,.15);color:#e85c60"><i class="fa-solid fa-gavel"></i></span>
+      قوانين الخوارزمية
+    </button>
+    <button class="nav-item" onclick="goTo('#sec-publish')">
+      <span class="nav-ico" style="background:rgba(16,185,129,.15);color:#10B981"><i class="fa-solid fa-rocket"></i></span>
+      خطة النشر
+    </button>
+    <button class="nav-item" onclick="goTo('#sec-mgmt')">
+      <span class="nav-ico" style="background:rgba(212,175,55,.15);color:#c9a42e"><i class="fa-solid fa-shield-halved"></i></span>
+      إدارة وحقوق
+    </button>
+  </div>
+</nav>
+
+<!-- FAB NAV BUTTON -->
+<div id="navBtn" onclick="openNav()"><i class="fa-solid fa-compass"></i></div>
+
+<!-- ==========================================================
+     HERO
+========================================================== -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge rv">
+      <i class="fa-solid fa-film"></i>
+      دليل المحتوى الشامل 2026
+    </div>
+    <h1 class="hero-title rv" style="animation-delay:.1s">
+      <span class="line1">معرض إيفان</span>
+      <span class="line2">Content Bible</span>
+    </h1>
+    <p class="hero-sub rv" style="animation-delay:.2s">
+      الدليل الكامل للتصوير والمونتاج والنشر لأيوب وألند
+    </p>
+    <p class="hero-kurd rv" style="animation-delay:.25s">
+      Destûrê temam ê bo kamera, montaj û weşanê ji bo Ayub û Aland
+    </p>
+    <div class="hero-stats rv" style="animation-delay:.3s">
+      <div class="hstat">
+        <div class="hstat-n">30</div>
+        <div class="hstat-l">فيديو شهرياً<br><span style="font-size:9px;font-style:italic">vîdyo di mehê de</span></div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">10</div>
+        <div class="hstat-l">جلسات تصوير<br><span style="font-size:9px;font-style:italic">rûniştinên kamera</span></div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">5</div>
+        <div class="hstat-l">أيام تصوير<br><span style="font-size:9px;font-style:italic">rojên kamerakirinê</span></div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">4K</div>
+        <div class="hstat-l">جودة التصوير<br><span style="font-size:9px;font-style:italic">kalîteya vîdyoyê</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll rv" style="animation-delay:.5s">
+      <div class="scroll-line"></div>
+      <span>مرر للأسفل</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     AYUB SECTION
+========================================================== -->
+<section id="sec-ayub">
+<div class="wrap">
+  <div class="sec-head rv">
+    <div class="sec-tag" style="color:var(--red);border-color:rgba(177,18,22,.3)">
+      <i class="fa-solid fa-star"></i> البطل الأمامي
+    </div>
+    <h2 class="sec-title">توجيهات <span>أيوب</span></h2>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:6px">النجم والمقدم — الوجه الأمامي لمعرض إيفان</p>
+    <p class="sec-kurd">Rêwerzên Ayub — Stêr û pêşkêşvan — Rûya pêşiyê ya nûmayişgeha Ivan</p>
+    <div class="sec-divider"></div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(177,18,22,.15);color:#e85c60">
+      <i class="fa-solid fa-bolt"></i>
+    </div>
+    <div class="card-title">قاعدة الـ 3 ثوانٍ — خطف الزبون فوراً</div>
+    <p class="card-kurd">Rêgeya 3 saniyeyên — Zû muşteriyan bigire</p>
+    <div class="card-body">
+      <strong>❌ لا تبدأ هكذا:</strong>
+      <span class="highlight">"مرحباً معكم معرض إيفان... اليوم راح نتكلم عن..."</span>
+      <strong>✅ ابدأ هكذا دائماً:</strong>
+      <span class="highlight-gold">"وقف! 90% من الناس تشتري الكنب الغلط." <br>أو: "ليش هالكنبة تحمل 200 كيلو ولا تنكسر؟"<br>أو: بمشهد كوميدي مباشر بدون مقدمة</span>
+      <p class="mt-2">الزبون عنده <strong>1.7 ثانية</strong> قبل ما يتجاوز الفيديو. ابدأ بالمشكلة أو الإثارة أو الصدمة مباشرة.</p>
+      <span class="kurd-note">Muşteriyek 1.7 saniye heye berî ku vîdyoyê derbas bike. Rasterast bi pirsgirêk an heyecanê dest pê bike.</span>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(212,175,55,.1);color:var(--gold)">
+      <i class="fa-solid fa-film"></i>
+    </div>
+    <div class="card-title">توزيع الـ 30 فيديو الشهرية</div>
+    <p class="card-kurd">Belavkirina 30 vîdyoyên mehane</p>
+    <div class="card-body">
+      <div class="vtype-grid">
+        <div class="vtype">
+          <div class="vtype-icon" style="background:rgba(255,100,100,.15);color:#ff6464">
+            <i class="fa-solid fa-face-laugh"></i>
+          </div>
+          <div class="vtype-title">10 — كوميديا خفيفة</div>
+          <p class="vtype-kurd">10 — Komediya sivik</p>
+          <ul class="vtype-list">
+            <li>يمثل أيوب دور الزبون المتضرر من كنب رخيص</li>
+            <li>الزوجة المحتارة بمقاس الغرفة</li>
+            <li>النجار يفاجئ بخلاص الخشب قبل التسليم</li>
+            <li>الزبون الأول يوم العيد يركض للمعرض</li>
+            <li>أيوب يضيع داخل المعرض الكبير</li>
+          </ul>
+        </div>
+        <div class="vtype">
+          <div class="vtype-icon" style="background:rgba(100,180,255,.15);color:#64b4ff">
+            <i class="fa-solid fa-eye"></i>
+          </div>
+          <div class="vtype-title">10 — وصفي استعراضي</div>
+          <p class="vtype-kurd">10 — Danasînî û pêşandanî</p>
+          <ul class="vtype-list">
+            <li>يفتح الأدراج — يجلس بقوة على الكنب</li>
+            <li>يمرر يده على القماش ليوضح النعومة</li>
+            <li>يضرب الخشب ليوضح الصلابة</li>
+            <li>B-Roll للتفاصيل: خياطة، لمعان، جودة</li>
+            <li>مقارنة بصرية بين الجودة العالية والرخيصة</li>
+          </ul>
+        </div>
+        <div class="vtype">
+          <div class="vtype-icon" style="background:rgba(100,220,160,.15);color:#64dca0">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div class="vtype-title">10 — تثقيفي (الخبير)</div>
+          <p class="vtype-kurd">10 — Perwerdehî (Pisporî)</p>
+          <ul class="vtype-list">
+            <li>"كيف تنظف قماش المخمل بـ 30 ثانية؟"</li>
+            <li>"ليش خشب الزان أفضل لغرف النوم؟"</li>
+            <li>"كيف تختار ألوان الصالون؟"</li>
+            <li>الفرق بين MDF وخشب زان حقيقي</li>
+            <li>نصيحة سريعة كل يوم — تبني ثقة عمياء</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(16,185,129,.1);color:var(--green)">
+      <i class="fa-solid fa-bullhorn"></i>
+    </div>
+    <div class="card-title">الشرط الذهبي — CTA في كل فيديو</div>
+    <p class="card-kurd">Mercê zêrîn — CTA di her vîdyoyê de</p>
+    <div class="card-body">
+      <p style="margin-bottom:14px">كل فيديو <strong>يجب</strong> أن ينتهي بدعوة واضحة لاتخاذ إجراء:</p>
+      <div class="script-block script-red">
+        <div class="script-label" style="color:var(--red)"><i class="fa-solid fa-arrow-pointer"></i> CTA النوع 1 — الرابط</div>
+        <div class="script-text">"اضغط على الرابط في البايو وجرب هالقطعة في صالونك الآن!"</div>
+        <div class="script-kurd">CTA Cureyê 1 — Girêdan: "Girêdana biyoyê bitikîne û vê perçeyê di salona xwe de biceribîne!"</div>
+      </div>
+      <div class="script-block script-gold">
+        <div class="script-label" style="color:var(--gold)"><i class="fa-solid fa-comment"></i> CTA النوع 2 — التعليقات</div>
+        <div class="script-text">"اكتب كلمة (سعر) بالتعليقات ويوصلك التفاصيل فوراً!"</div>
+        <div class="script-kurd">CTA Cureyê 2 — Şîroveyên: "Peyva (baha) di şîroveyan de binivîse û hûragahî yekser digihêjin!"</div>
+      </div>
+      <div class="script-block script-green">
+        <div class="script-label" style="color:var(--green)"><i class="fa-solid fa-phone"></i> CTA النوع 3 — الزيارة</div>
+        <div class="script-text">"تعال شوفها بإيفان — دهوك. الرد الفوري على الواتساب!"</div>
+        <div class="script-kurd">CTA Cureyê 3 — Serdanê: "Were li Ivan-ê bibîne — Dihok. Bersiva yekser li ser WhatsApp!"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(124,58,237,.1);color:var(--purple)">
+      <i class="fa-solid fa-masks-theater"></i>
+    </div>
+    <div class="card-title">3 طاقات لأيوب في كل جلسة</div>
+    <p class="card-kurd">3 Enerjî ji bo Ayub di her rûniştinê de</p>
+    <div class="card-body">
+      <ul class="num-list">
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,#ff6464,#ff9966)">1</div>
+          <div class="num-text">
+            <strong>😄 الوجه الكوميدي — Rûyê Komedî</strong>
+            تصرف طبيعي، أضحك، اعمل مشاهد واقعية تمثل مشاكل الزبائن اليومية. القرب من القلب هو سلاحك الأقوى.
+            <div class="num-kurd">Xwezayî tevbigere, bikene, derfetên realî yên pirsgirêkên rojane yên muşteriyan biafirîne.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,#64b4ff,#4a90d9)">2</div>
+          <div class="num-text">
+            <strong>🎓 الوجه التثقيفي — Rûyê Perwerdehî</strong>
+            اشرح بجدية وثقة. تحرك مع الكاميرا، امسك القطع، أثبت كلامك بالأكشن لا بالكلام فقط.
+            <div class="num-kurd">Bi ciddî û bawerî rave bike. Ligel kamerayê tevbigere, perçeyan bigire.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,#64dca0,#10B981)">3</div>
+          <div class="num-text">
+            <strong>💪 الوجه التحفيزي — Rûyê Teşvîkkar</strong>
+            تكلم بثقة وأنت مؤمن بالمنتج. الناس تشتري من ناس واثقة، لا من ناس ترسل رسالة تجارية فقط.
+            <div class="num-kurd">Bi bawerî biaxive û bawer be bi hilberê. Mirov ji mirovên bawer kirî, ne ji yên ku tenê peyama bazirganî dişînin.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ==========================================================
+     ALAND SECTION
+========================================================== -->
+<section id="sec-aland">
+<div class="wrap">
+  <div class="sec-head rv">
+    <div class="sec-tag" style="color:var(--blue);border-color:rgba(26,86,219,.3)">
+      <i class="fa-solid fa-camera"></i> المخرج والمونتير
+    </div>
+    <h2 class="sec-title">توجيهات <span>ألند</span></h2>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:6px">المصور والمخرج والمونتير — عين إيفان الإبداعية</p>
+    <p class="sec-kurd">Rêwerzên Aland — Kameravanî, Derhênerî û Montaj — Çavê Afirînerî yê Ivan</p>
+    <div class="sec-divider" style="background:linear-gradient(90deg,var(--blue),var(--gold),transparent)"></div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(26,86,219,.12);color:#64a4ff">
+      <i class="fa-solid fa-film"></i>
+    </div>
+    <div class="card-title">مواصفات التصوير الأساسية</div>
+    <p class="card-kurd">Taybetmendiyên bingehîn ên kamerakirinê</p>
+    <div class="card-body">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>المواصفة</th>
+            <th>القيمة المطلوبة</th>
+            <th>السبب</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>الدقة<span class="td-kurd">Berzbûn</span></td>
+            <td><span class="chip chip-red">4K / 3840×2160</span></td>
+            <td style="color:var(--text2)">تفاصيل القماش والخشب تحتاج وضوح عالي</td>
+          </tr>
+          <tr>
+            <td>السرعة<span class="td-kurd">Leza çarçoveyê</span></td>
+            <td><span class="chip chip-gold">60fps</span></td>
+            <td style="color:var(--text2)">للحركة السلسة والسلو-موشن</td>
+          </tr>
+          <tr>
+            <td>الـ Hook<span class="td-kurd">Destpêkê</span></td>
+            <td><span class="chip chip-green">أول ثانيتين</span></td>
+            <td style="color:var(--text2)">لقطة واسعة + انتقال سريع</td>
+          </tr>
+          <tr>
+            <td>التسليم<span class="td-kurd">Radestkirinê</span></td>
+            <td><span class="chip chip-blue">نفس اليوم</span></td>
+            <td style="color:var(--text2)">مجلد جلسة_تاريخ منظم</td>
+          </tr>
+          <tr>
+            <td>الإضاءة<span class="td-kurd">Ronakî</span></td>
+            <td><span class="chip chip-purple">Soft — بلا ظل قوي</span></td>
+            <td style="color:var(--text2)">لتجميل الوجه وسهولة تحسين Gemini</td>
+          </tr>
+          <tr>
+            <td>مساحة فوق الرأس<span class="td-kurd">Cihê serê</span></td>
+            <td><span class="chip chip-gold">20% فاضية</span></td>
+            <td style="color:var(--text2)">لوضع قالب إيفان وكابشن بالأعلى</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(212,175,55,.1);color:var(--gold)">
+      <i class="fa-solid fa-scissors"></i>
+    </div>
+    <div class="card-title">قواعد المونتاج — الرتم السريع</div>
+    <p class="card-kurd">Rêziknameyên Montajê — Rîtma Bilez</p>
+    <div class="card-body">
+      <ul class="num-list">
+        <li class="num-item">
+          <div class="num-badge">1</div>
+          <div class="num-text">
+            <strong>لا ثانية صمت — Tu saniyeya bêdengiyê nîne</strong>
+            قص أي تنفس أو سكتة أو لحظة فراغ. الفيديو يجب أن يتدفق بلا توقف. إذا أيوب تنفس، اقطعها.
+            <div class="num-kurd">Her dem bênefeskirin an rawestana vala birîne. Vîdyo divê bênavber bifete. Heke Ayub nefes kişand, wê birîne.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge">2</div>
+          <div class="num-text">
+            <strong>تغيير بصري كل 3 ثوانٍ — Guhertina dîtbarî her 3 saniyeyî</strong>
+            استخدم: Zoom In، Zoom Out، تغيير زاوية، نص يظهر على الشاشة، B-Roll تفاصيل القطعة. العين تحتاج تجديد مستمر.
+            <div class="num-kurd">Bikar bîne: Zoom In, Zoom Out, guherîna goşeyê, nivîsek li ser ekranê, B-Roll hûrgiliyên perçeyê.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge">3</div>
+          <div class="num-text">
+            <strong>كابشن على الشاشة — Nivisên ekranê (Captions)</strong>
+            70% من الناس تشاهد بدون صوت. اكتب أهم الكلمات كنصوص متحركة. ليست ترجمة كاملة، بل كلمات مفتاحية مؤثرة.
+            <div class="num-kurd">70% ji mirovan bê deng temaşe dikin. Girîngtirîn peyvên wekî nivîsên livîner binivîse.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge">4</div>
+          <div class="num-text">
+            <strong>B-Roll أولاً — B-Roll Yekem</strong>
+            لقطات قريبة جداً وبطيئة (Slow-mo) لتفاصيل الخشب، الخياطة، القماش، الأدراج. هذه اللقطات هي "دليل الجودة" المرئي.
+            <div class="num-kurd">Girtinên pir nêzîk û hêdî ji hûrgiliyên dar, dirûn, qumaş û kêşan. Ev girtinên "delîla kalîteyê" yên dîtbarî ne.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge">5</div>
+          <div class="num-text">
+            <strong>مؤثرات صوتية بدل الموسيقى — Bandorên dengî li şûna muzîkê</strong>
+            صوت دق الخشب، سحاب الوسادة، إغلاق الدرج (Soft-close)، صوت المنشار. هذه تعطي إحساس "الحقيقي" أكثر من أي موسيقى.
+            <div class="num-kurd">Dengê lêdana darê, kişandina balîfê, girtina kêşana (Soft-close), dengê testiyê. Ev ji her muzîkê bêtir hestê "rastî" didin.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(16,185,129,.1);color:var(--green)">
+      <i class="fa-solid fa-folder-open"></i>
+    </div>
+    <div class="card-title">نظام التسليم — تنظيم الملفات</div>
+    <p class="card-kurd">Pergala Radestkirinê — Rêxistina Dosyeyan</p>
+    <div class="card-body">
+      <span class="highlight">
+        📁 جلسة1_تاريخ/<br>
+        &nbsp;&nbsp;├── 1_اسم_الوجه_فيديو.mp4 &nbsp; (4K 60fps)<br>
+        &nbsp;&nbsp;├── 1_اسم_الوجه_صورة.jpg &nbsp; (RAW محسّن)<br>
+        &nbsp;&nbsp;└── 1_اسم_الوجه_تيزر.mp4 &nbsp; (جملة واحدة 5-8ث)
+      </span>
+      <p style="margin-top:12px;font-size:13px">التسليم <strong>نفس اليوم</strong> بعد الجلسة مباشرة. كل جلسة = 3 وجوه = 3×3 ملفات = 9 ملفات منظمة.</p>
+      <span class="kurd-note">Radestkirinê <strong>heman rojê</strong> piştî rûniştinê rasterast. Her rûniştin = 3 rû = 3×3 dosye = 9 dosyeyên rêxistî.</span>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(245,158,11,.1);color:var(--orange)">
+      <i class="fa-brands fa-google"></i>
+    </div>
+    <div class="card-title">Gemini لتحسين الصور + خريطة Google</div>
+    <p class="card-kurd">Gemini ji bo baştirkirina wêneyên + Nexşeya Google</p>
+    <div class="card-body">
+      <p style="margin-bottom:12px"><strong>الأمر الجاهز لـ Gemini (ارسله كما هو):</strong></p>
+      <div class="script-block script-gold">
+        <div class="script-label" style="color:var(--gold)"><i class="fa-brands fa-google"></i> Gemini Prompt</div>
+        <div class="script-text">"حسن هذه الصورة: أضف إضاءة دافئة، زد وضوح التفاصيل في القماش والخشب، أزل الظلال القوية، أضف شعار معرض إيفان بخط أنيق في الزاوية اليمنى السفلية."</div>
+        <div class="script-kurd">Ev emir ji bo Gemini amade ye — wê wisa bişîne.</div>
+      </div>
+      <p style="margin-top:14px">بعد كل صورة ممتازة → <strong>ارفعها فوراً على Google Maps</strong> للمعرض. هذا يرفع تقييم إيفان في البحث المحلي بشكل مستمر.</p>
+      <span class="kurd-note">Piştî her wêneyek berfireh → Yekser wê li ser Nexşeya Google ya nûmayişgehê bar bike. Ev nirxandina Ivan di lêgerîna herêmî de berdewam bilind dike.</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ==========================================================
+     CAMERA TECHNIQUES
+========================================================== -->
+<section id="sec-camera">
+<div class="wrap">
+  <div class="sec-head rv">
+    <div class="sec-tag" style="color:var(--gold);border-color:rgba(212,175,55,.3)">
+      <i class="fa-solid fa-video"></i> تقنيات احترافية
+    </div>
+    <h2 class="sec-title">تقنيات <span>التصوير</span></h2>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:6px">الدليل الفني الكامل للحصول على محتوى بجودة عالمية</p>
+    <p class="sec-kurd">Rêbernameya Teknîkî ya Temam ji bo Bidestxistina Naveroka bi Kalîteya Cîhanê</p>
+    <div class="sec-divider" style="background:linear-gradient(90deg,var(--gold),var(--red),transparent)"></div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(212,175,55,.1);color:var(--gold)">
+      <i class="fa-solid fa-camera-rotate"></i>
+    </div>
+    <div class="card-title">زوايا التصوير الأساسية الـ 4</div>
+    <p class="card-kurd">4 Goşeyên Bingehîn ên Kamerakirinê</p>
+    <div class="card-body">
+      <table class="styled-table">
+        <thead>
+          <tr><th>الزاوية</th><th>متى تستخدمها</th><th>التأثير</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Low Angle (منخفضة)<span class="td-kurd">Goşeya jêr</span></td>
+            <td style="color:var(--text2)">لقطات الكنب والسراير والأثاث الكبير</td>
+            <td style="color:var(--text2)">تجعل القطعة تبدو ضخمة وفخمة وملكية</td>
+          </tr>
+          <tr>
+            <td>Macro / Detail (تفصيل)<span class="td-kurd">Hûrgiliyek</span></td>
+            <td style="color:var(--text2)">جودة القماش، لمعان الخشب، مقابض الأدراج</td>
+            <td style="color:var(--text2)">يثبت الجودة — أقوى من أي كلام</td>
+          </tr>
+          <tr>
+            <td>Slow Pan (بانوراما بطيئة)<span class="td-kurd">Tîrêja hêdî</span></td>
+            <td style="color:var(--text2)">لعرض طقم كامل أو غرفة كاملة</td>
+            <td style="color:var(--text2)">إحساس فخامة وعرض بالكثير من الخيارات</td>
+          </tr>
+          <tr>
+            <td>Over Shoulder (من الكتف)<span class="td-kurd">Ji milê</span></td>
+            <td style="color:var(--text2)">أيوب يشرح لزبون حقيقي</td>
+            <td style="color:var(--text2)">إحساس "أنت هناك" — يقرب الزبون من القطعة</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(124,58,237,.1);color:var(--purple)">
+      <i class="fa-solid fa-wand-magic-sparkles"></i>
+    </div>
+    <div class="card-title">تقنيات 2026 المتقدمة</div>
+    <p class="card-kurd">Teknolojiyên Pêşketî yên 2026</p>
+    <div class="card-body">
+      <ul class="num-list">
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,var(--purple),#4a90d9)">AR</div>
+          <div class="num-text">
+            <strong>الواقع المعزز 3D — Rastiya Zêde a 3D</strong>
+            أيوب يقف في غرفة فارغة ويستخدم WebAR لوضع كنب المعرض في الغرفة من الموبايل. يقول: "شوفوا كيف قدرت أحط هالكنب ببيتي من الموبايل!" — هذا الفيديو وحده قادر على ملايين المشاهدات.
+            <div class="num-kurd">Ayub li jûreyek vala radiweste û WebAR bikar tîne da ku kanepeya nûmayişgehê ji telefon di jûreyê de bixe.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,var(--gold),var(--orange))">SM</div>
+          <div class="num-text">
+            <strong>Slow-Motion الاحترافي — Slow-Motion a Pîşeyî</strong>
+            تصوير لقطات بـ 120fps أو 240fps لحظة ضغط الإسفنج وارتداده، سكب الماء على القماش المقاوم، سحاب الوسادة. هذه اللقطات تحصد ملايين المشاهدات.
+            <div class="num-kurd">120fps an 240fps bigire kêliya pêçandina sfencan û vegera wê, rijandina avê li ser qumaşa berxwedêr.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,#10B981,var(--blue))">TL</div>
+          <div class="num-text">
+            <strong>Time-Lapse الكواليس — Time-Lapse yên Paşkewiyan</strong>
+            تسريع فيديو تغليف الكنب، ترتيب الغرفة، بناء القطعة من الصفر. يعطي إحساس "كم من العمل يدخل في كل قطعة".
+            <div class="num-kurd">Lezkirina vîdyoyê yê girêdana kanepe, rêxistina jûreyê, avakirina perçeyê ji sifirê.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,var(--red),var(--purple))">AS</div>
+          <div class="num-text">
+            <strong>ASMR الأثاث — ASMR ya Mêvanan</strong>
+            فيديو صامت تماماً (بدون كلام أيوب) يعتمد على ميكروفون حساس. صوت سحاب الوسادة، تمرير اليد على المخمل، صوت Soft-close الأدراج. ترند عالمي هائل في 2026.
+            <div class="num-kurd">Vîdyoya bêdeng bi tevahî (bê gotina Ayub) ku li ser mîkrofona hesas xwedî ye. Dengê kişandina balîf, derbazkirina dest li ser muxmelê.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(239,68,68,.1);color:#ef6464">
+      <i class="fa-solid fa-flask"></i>
+    </div>
+    <div class="card-title">تجارب "إثبات الجودة" — The Proof Tests</div>
+    <p class="card-kurd">Ezmûnên "Îspata Kalîteyê"</p>
+    <div class="card-body">
+      <ul class="num-list">
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,#3b82f6,#1a56db)">💧</div>
+          <div class="num-text">
+            <strong>تحدي الانسكاب — The Spill Test</strong>
+            أيوب يسكب فنجان قهوة عمداً على القماش الذكي ثم يمسحه بمنديل. إثبات قاطع لا يحتاج كلاماً.
+            <div class="num-kurd">Ayub bi mebest kofeyekê li ser qumaşa jîr dirijonîne paşê bi destmalekê wê paqij dike.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706)">🔨</div>
+          <div class="num-text">
+            <strong>تشريح الكنب — Anatomy of a Sofa</strong>
+            أيوب يفتح كنبة غير مكتملة ويريهم الهيكل الداخلي. العامل يقفز على الهيكل الخشبي لإثبات المتانة.
+            <div class="num-kurd">Ayub kanepeyek netemam vedike û çarçoveya navxweyî nîşanî wan dide. Karker ji bo îspata hişkbûnê li ser çarçoveya darîn difire.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,#10b981,#059669)">🪵</div>
+          <div class="num-text">
+            <strong>مقارنة الخشب الحي — MDF vs Zaan</strong>
+            أيوب يمسك قطعتي خشب: MDF وزان. يغمس MDF في الماء ليريهم كيف تتنفخ. ثم يضرب الزان ليريهم صلابته.
+            <div class="num-kurd">Ayub du perçeyên dar digire: MDF û Zaan. MDF di avê de dive da nîşan bide ka çawa werimî dibe.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ==========================================================
+     BATCHING SYSTEM
+========================================================== -->
+<section id="sec-batching">
+<div class="wrap">
+  <div class="sec-head rv">
+    <div class="sec-tag" style="color:var(--green);border-color:rgba(16,185,129,.3)">
+      <i class="fa-solid fa-layer-group"></i> نظام الإنتاج
+    </div>
+    <h2 class="sec-title">نظام <span>الباتشينج</span></h2>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:6px">5 أيام تصوير = 30 فيديو = شهر كامل من المحتوى</p>
+    <p class="sec-kurd">5 rojên kamerakirinê = 30 vîdyo = meha temam a naveroka</p>
+    <div class="sec-divider" style="background:linear-gradient(90deg,var(--green),var(--blue),transparent)"></div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(16,185,129,.1);color:var(--green)">
+      <i class="fa-solid fa-calendar-check"></i>
+    </div>
+    <div class="card-title">جدول التصوير الأسبوعي</div>
+    <p class="card-kurd">Nexşeya Kamerakirina Heftewarî</p>
+    <div class="card-body">
+      <table class="styled-table">
+        <thead>
+          <tr><th>اليوم</th><th>الباتش</th><th>المخرجات</th><th>ملاحظة</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>السبت<span class="td-kurd">Şemî</span></td>
+            <td>باتش 1 — غرفة المعيشة</td>
+            <td style="color:var(--text2)">6 فيديوهات + 6 صور</td>
+            <td style="color:var(--text2)">2 كوميدي + 2 تعريفي + 2 تثقيفي</td>
+          </tr>
+          <tr>
+            <td>الأحد<span class="td-kurd">Yekşem</span></td>
+            <td>باتش 2 — المطبخ والأجهزة</td>
+            <td style="color:var(--text2)">6 فيديوهات + 6 صور</td>
+            <td style="color:var(--text2)">تركيز على المتانة والتصنيع</td>
+          </tr>
+          <tr>
+            <td>الاثنين<span class="td-kurd">Duşemî</span></td>
+            <td>باتش 3 — غرف النوم</td>
+            <td style="color:var(--text2)">6 فيديوهات + 6 صور</td>
+            <td style="color:var(--text2)">موديلات جديدة + مقارنات</td>
+          </tr>
+          <tr>
+            <td>الثلاثاء<span class="td-kurd">Sêşemî</span></td>
+            <td>باتش 4 — ركن الكنز + كواليس</td>
+            <td style="color:var(--text2)">6 فيديوهات + 6 صور</td>
+            <td style="color:var(--text2)">قطع مميزة + ورشة النجارين</td>
+          </tr>
+          <tr>
+            <td>الأربعاء<span class="td-kurd">Çarşemî</span></td>
+            <td>باتش 5 — التوصيل والتركيب</td>
+            <td style="color:var(--text2)">6 فيديوهات + 6 صور</td>
+            <td style="color:var(--text2)">الفريق في العمل الحقيقي</td>
+          </tr>
+          <tr>
+            <td>الخميس<span class="td-kurd">Pencşemî</span></td>
+            <td colspan="3" style="color:var(--gold);font-weight:800">🎬 يوم المونتاج والتحرير — Roja montaj û vîrakirinê</td>
+          </tr>
+          <tr>
+            <td>الجمعة<span class="td-kurd">Înî</span></td>
+            <td colspan="3" style="color:var(--text3)">راحة — استراحة إبداعية — Betlaneya afirandinê</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(26,86,219,.1);color:#64a4ff">
+      <i class="fa-solid fa-briefing"></i>
+    </div>
+    <div class="card-title">بريف الجلسة — رسالة واتساب جاهزة</div>
+    <p class="card-kurd">Briefa Rûniştinê — Peyama WhatsApp ya Amade</p>
+    <div class="card-body">
+      <p style="margin-bottom:12px;font-size:13px">انسخ هذا وارسله لألند وأيوب قبل كل جلسة:</p>
+      <div class="script-block script-blue">
+        <div class="script-label" style="color:#64a4ff"><i class="fa-brands fa-whatsapp"></i> رسالة بريف الجلسة</div>
+        <div class="script-text">
+          إلى فريق الإنتاج 🎬<br>
+          خطة الغد: تصوير باتش [اسم الباتش]<br><br>
+          📌 المطلوب: 3 وجوه × (فيديو + صورة + تيزر) = 9 ملفات<br>
+          🎥 للند: زوايا منخفضة + ماكرو للتفاصيل + 20% مساحة فوق الرأس<br>
+          🎭 لأيوب: وجه كوميدي → وجه تثقيفي → وجه تحفيزي<br>
+          ⚡ التسليم: نفس اليوم مجلد جلسة_[تاريخ]/<br>
+          🏁 ننتهي الساعة 12 ظهراً
+        </div>
+        <div class="script-kurd">Ji tîma hilberînê — Nexşeya sibe: kamerakirina baçê [navê baçê] — 3 rû × (vîdyo + wêne + teaser) = 9 dosye</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ==========================================================
+     30 DAY PLAN
+========================================================== -->
+<section id="sec-30plan">
+<div class="wrap">
+  <div class="sec-head rv">
+    <div class="sec-tag" style="color:var(--purple);border-color:rgba(124,58,237,.3)">
+      <i class="fa-solid fa-calendar-days"></i> خطة 30 يوم
+    </div>
+    <h2 class="sec-title">خطة <span>الشهر الكامل</span></h2>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:6px">10 جلسات × 3 وجوه = 30 فكرة جاهزة للتصوير</p>
+    <p class="sec-kurd">10 rûniştin × 3 rû = 30 ramana amade ji bo kamerakirinê</p>
+    <div class="sec-divider" style="background:linear-gradient(90deg,var(--purple),var(--red),transparent)"></div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(124,58,237,.1);color:var(--purple)">
+      <i class="fa-solid fa-clapperboard"></i>
+    </div>
+    <div class="card-title">الـ 10 جلسات + 30 فكرة كاملة</div>
+    <p class="card-kurd">10 Rûniştin + 30 Ramana Tevdî</p>
+    <div class="card-body">
+      <div class="sched-grid">
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">1</div>جلسة 1 — كواليس النجارين</div>
+          <div class="sched-title">🪚 "المشرط" — وجه الكوميديا</div>
+          <div class="sched-type">كوميدي</div>
+          <div class="sched-teaser">تيزر: "النجار شاف خدش ما تشوفه عين الجمل"</div>
+          <div class="sched-kurd">Marangoz xişek dît ku çavê hespan jî nabîne</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">2</div>جلسة 1 — كواليس النجارين</div>
+          <div class="sched-title">🪵 MDF vs خشب زان مع النجار</div>
+          <div class="sched-type">تثقيفي</div>
+          <div class="sched-teaser">تيزر: "لا تنغش بالخشب — تعال المس بإيدك"</div>
+          <div class="sched-kurd">Bi dar xapiye nebe — Were bi destê xwe hisbike</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">3</div>جلسة 1 — كواليس النجارين</div>
+          <div class="sched-title">👨‍🔧 قصة نجار إيفان — 15 سنة معنا</div>
+          <div class="sched-type">تحفيزي إنساني</div>
+          <div class="sched-teaser">تيزر: "ورا كل قطعة في إيد صنعتها بحب"</div>
+          <div class="sched-kurd">Li pişt her perçeyê destekî heye ku ew bi evînê çêkiriye</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">4</div>جلسة 2 — فريق التركيب</div>
+          <div class="sched-title">😂 الخزانة بالمقلوب — وجه كوميدي</div>
+          <div class="sched-type">كوميدي</div>
+          <div class="sched-teaser">تيزر: "لما التركيب يصير لغز صعب"</div>
+          <div class="sched-kurd">Dema sazkirinê bibe xeleka dijwar</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">5</div>جلسة 2 — فريق التركيب</div>
+          <div class="sched-title">⚠️ 3 أخطاء تخرب أثاثك وقت التركيب</div>
+          <div class="sched-type">تثقيفي</div>
+          <div class="sched-teaser">تيزر: "لا تركب هيك — بيخربه للأبد"</div>
+          <div class="sched-kurd">Bi vî awayî nesaz bike — Wê her û her xera bike</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">6</div>جلسة 2 — فريق التركيب</div>
+          <div class="sched-title">🎬 يوم مع فريق تركيب إيفان من 8 الصبح</div>
+          <div class="sched-type">وثائقي</div>
+          <div class="sched-teaser">تيزر: "كيف منوصل لبيتك — كل التفاصيل"</div>
+          <div class="sched-kurd">Çawa em digihêjin mala te — hemû hûrgilî</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">7</div>جلسة 3 — فريق التوصيل</div>
+          <div class="sched-title">😅 طابق خامس بلا مصعد — معجزة التوصيل</div>
+          <div class="sched-type">كوميدي أكشن</div>
+          <div class="sched-teaser">تيزر: "ما في باب يوقف فريق إيفان"</div>
+          <div class="sched-kurd">Dergehek tune ku tîma Ivan rawestîne</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">8</div>جلسة 3 — فريق التوصيل</div>
+          <div class="sched-title">📦 عملية التغليف العسكري — Time-lapse</div>
+          <div class="sched-type">تثقيفي</div>
+          <div class="sched-teaser">تيزر: "هيك منحمي أثاثك للفضاء"</div>
+          <div class="sched-kurd">Bi vî awayî em mêvana te ji bo fezayê diparêzin</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">9</div>جلسة 3 — فريق التوصيل</div>
+          <div class="sched-title">🚛 أيوب جوا سيارة إيفان — التوصيل مجاناً</div>
+          <div class="sched-type">ترويجي</div>
+          <div class="sched-teaser">تيزر: "وين ما كنت — منوصلك دهوك"</div>
+          <div class="sched-kurd">Li ku be jî bî — Em li Dihokê radestî te dikin</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">10</div>جلسة 4 — أسئلة الزبائن</div>
+          <div class="sched-title">😄 الزبون يسأل "في خصم؟" 10 مرات</div>
+          <div class="sched-type">كوميدي</div>
+          <div class="sched-teaser">تيزر: "كلمة السر = خصم"</div>
+          <div class="sched-kurd">Peya parola = daxistin</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">11</div>جلسة 4 — أسئلة الزبائن</div>
+          <div class="sched-title">💎 ليش أسعار إيفان أغلى من السوق؟</div>
+          <div class="sched-type">تثقيفي شفاف</div>
+          <div class="sched-teaser">تيزر: "الغالي تمنه فيه — شوف السر"</div>
+          <div class="sched-kurd">Biha biha ye — Sirra wê bibîne</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">12</div>جلسة 4 — أسئلة الزبائن</div>
+          <div class="sched-title">🛡️ كفالة 5 سنين من إيفان — شو يعني؟</div>
+          <div class="sched-type">تثقيفي</div>
+          <div class="sched-teaser">تيزر: "كفالتنا أقوى من عقد الإيجار"</div>
+          <div class="sched-kurd">Garantiya me ji peymana kirêgirtinê bihêztir e</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">13</div>جلسة 5 — غرف النوم</div>
+          <div class="sched-title">💑 زوجان يتخانقوا على لون الخزانة</div>
+          <div class="sched-type">كوميدي</div>
+          <div class="sched-teaser">تيزر: "أيوب الحكم — مين بيختار اللون؟"</div>
+          <div class="sched-kurd">Ayub dadger e — Kê reng hilbijêre?</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">14</div>جلسة 5 — غرف النوم</div>
+          <div class="sched-title">🛏️ كيف تختار سرير ما يوجع ظهرك؟</div>
+          <div class="sched-type">تثقيفي</div>
+          <div class="sched-teaser">تيزر: "ظهرك أهم من شكل السرير"</div>
+          <div class="sched-kurd">Pişta te ji şiklê nivîna girîngtir e</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">15</div>جلسة 5 — غرف النوم</div>
+          <div class="sched-title">💰 غرفة نوم كاملة بميزانية محددة — جولة</div>
+          <div class="sched-type">ترويجي</div>
+          <div class="sched-teaser">تيزر: "غرفتك جاهزة — تعال شوف"</div>
+          <div class="sched-kurd">Jûreya te amade ye — Were bibîne</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">16</div>جلسة 6 — الصالونات والكنب</div>
+          <div class="sched-title">😱 الولد يكب عصير على الكنب الجديد</div>
+          <div class="sched-type">كوميدي تثقيفي</div>
+          <div class="sched-teaser">تيزر: "قماش ضد الحياة — كب ولا يهمك"</div>
+          <div class="sched-kurd">Qumaşa dijî jiyanê — Birijonîne, ti gumanê te tune</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">17</div>جلسة 6 — الصالونات والكنب</div>
+          <div class="sched-title">💧 تجربة الماء الحية على القماش الذكي</div>
+          <div class="sched-type">إثبات جودة</div>
+          <div class="sched-teaser">تيزر: "Spill Test — كب وشوف العجب"</div>
+          <div class="sched-kurd">Spill Test — Birijonîne û ecêbê bibîne</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">18</div>جلسة 6 — الصالونات والكنب</div>
+          <div class="sched-title">🏆 أكثر 3 كنبات مبيعاً هذا الشهر</div>
+          <div class="sched-type">تعريفي</div>
+          <div class="sched-teaser">تيزر: "الزبائن اختاروا — إيه اختيارك؟"</div>
+          <div class="sched-kurd">Xerîdar hilbijartin — Bijartina te çi ye?</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">19</div>جلسة 7 — المطابخ</div>
+          <div class="sched-title">📏 أم تقيس المطبخ بالمتر الغلط</div>
+          <div class="sched-type">كوميدي</div>
+          <div class="sched-teaser">تيزر: "المتر بيخون — إيفان بيطمن"</div>
+          <div class="sched-kurd">Metr dixapîne — Ivan piştrast dike</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">20</div>جلسة 7 — المطابخ</div>
+          <div class="sched-title">🍳 مطبخ MDF ولا ألمنيوم؟ أيوب يشرح</div>
+          <div class="sched-type">تثقيفي</div>
+          <div class="sched-teaser">تيزر: "اختيار مطبخ العمر — مش سهل"</div>
+          <div class="sched-kurd">Hilbijartina mitbaxa jiyanê — Ne hêsan e</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">21</div>جلسة 7 — المطابخ</div>
+          <div class="sched-title">⚡ مطبخ ركبناه بـ 24 ساعة — قبل وبعد</div>
+          <div class="sched-type">تحفيزي</div>
+          <div class="sched-teaser">تيزر: "من حلم لحقيقة خلال يوم واحد"</div>
+          <div class="sched-kurd">Ji xewn bo rastiyê di yek rojê de</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">22</div>جلسة 8 — غرف الأطفال</div>
+          <div class="sched-title">🚗 الولد يختار سرير سيارة سباق</div>
+          <div class="sched-type">كوميدي</div>
+          <div class="sched-teaser">تيزر: "لما الولد يقرر — الأهل يدفعوا"</div>
+          <div class="sched-kurd">Dema kur biryar dide — Dêûbav dide</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">23</div>جلسة 8 — غرف الأطفال</div>
+          <div class="sched-title">🛡️ أمان غرف الأطفال — زوايا مدورة</div>
+          <div class="sched-type">تثقيفي</div>
+          <div class="sched-teaser">تيزر: "أمان أولادك فوق كل شيء"</div>
+          <div class="sched-kurd">Ewlehiya zarokên te li ser her tiştî</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">24</div>جلسة 8 — غرف الأطفال</div>
+          <div class="sched-title">📈 غرفة تكبر مع طفلك — استثمار حقيقي</div>
+          <div class="sched-type">تحفيزي</div>
+          <div class="sched-teaser">تيزر: "تشتريها مرة وتخدمك 10 سنين"</div>
+          <div class="sched-kurd">Carekê bêxî û 10 salan xizmetê te bike</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">25</div>جلسة 9 — العروض والمواسم</div>
+          <div class="sched-title">😂 زبون يجي آخر يوم عرض مذعور</div>
+          <div class="sched-type">كوميدي</div>
+          <div class="sched-teaser">تيزر: "آخر ساعة — لا تضيع الفرصة"</div>
+          <div class="sched-kurd">Demjimêra dawî — Derfetê winda neke</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">26</div>جلسة 9 — العروض والمواسم</div>
+          <div class="sched-title">🏡 5 قطع تحول بيتك لبيت العيد</div>
+          <div class="sched-type">ترويجي</div>
+          <div class="sched-teaser">تيزر: "بيت العيد جاهز في يوم واحد"</div>
+          <div class="sched-kurd">Mala Cejtê di yek rojê de amade ye</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">27</div>جلسة 9 — العروض والمواسم</div>
+          <div class="sched-title">💝 زبون اشترى من 5 سنين ورجع</div>
+          <div class="sched-type">إنساني عاطفي</div>
+          <div class="sched-teaser">تيزر: "زبون العمر — هو شريكنا الحقيقي"</div>
+          <div class="sched-kurd">Xerîdara jiyanê — Ew hevkarê me yê rastîn e</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">28</div>جلسة 10 — كواليس المعرض الكبير</div>
+          <div class="sched-title">😂 أيوب يضيع داخل معرض إيفان</div>
+          <div class="sched-type">كوميدي</div>
+          <div class="sched-teaser">تيزر: "معرض ولا مدينة — أكبر من دهوك"</div>
+          <div class="sched-kurd">Nûmayişgeh an bajar — Ji Dihokê mezintir</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">29</div>جلسة 10 — كواليس المعرض الكبير</div>
+          <div class="sched-title">⏱️ جولة 60 ثانية — من الباب للنهاية</div>
+          <div class="sched-type">تعريفي</div>
+          <div class="sched-teaser">تيزر: "إيفان كامل في 60 ثانية"</div>
+          <div class="sched-kurd">Ivan temam di 60 saniyeyan de</div>
+        </div>
+
+        <div class="sched-card">
+          <div class="sched-day"><div class="sched-num">30</div>جلسة 10 — كواليس المعرض الكبير</div>
+          <div class="sched-title">🏆 ليش إيفان؟ أيوب + المدير يحكوا القصة</div>
+          <div class="sched-type">تحفيزي ختامي</div>
+          <div class="sched-teaser">تيزر: "15 سنة أثاث دهوك — القصة الكاملة"</div>
+          <div class="sched-kurd">15 salên mêvana Dihokê — Çîroka temam</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ==========================================================
+     READY SCRIPTS
+========================================================== -->
+<section id="sec-scripts">
+<div class="wrap">
+  <div class="sec-head rv">
+    <div class="sec-tag" style="color:#ef6464;border-color:rgba(239,68,68,.3)">
+      <i class="fa-solid fa-file-lines"></i> سكريبتات جاهزة
+    </div>
+    <h2 class="sec-title">نصوص <span>جاهزة للتصوير</span></h2>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:6px">ابعثها لأيوب مباشرة — لا يحتاج يفكر بكلمة</p>
+    <p class="sec-kurd">Yekser ji Ayub re bişîne — Pêdiviya wî bi ramîna peyvekan tune ye</p>
+    <div class="sec-divider" style="background:linear-gradient(90deg,#ef6464,var(--gold),transparent)"></div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(255,100,100,.12);color:#ff6464">
+      <i class="fa-solid fa-face-laugh"></i>
+    </div>
+    <div class="card-title">سكريبتات جلسة 1 — كاملة جاهزة</div>
+    <p class="card-kurd">Skrîptên Rûniştina 1 — Temam û Amade</p>
+    <div class="card-body">
+
+      <div class="script-block script-red">
+        <div class="script-label" style="color:#ff6464">
+          <i class="fa-solid fa-face-laugh"></i> وجه كوميدي — Rûyê Komedî
+          <span class="chip chip-red" style="font-size:9px">تيزر: التلفون مشكلتك</span>
+        </div>
+        <div class="script-text">
+          "وقف. إذا السبت عندك أصعب من دوام الأحد — المشكلة مش فيك. المشكلة إنك بتبلش يومك بتلفونك. أول 10 دقايق بتحدد مزاجك. جرب بكرا: بلا جوال، كاسة مي، افتح الشباك. شوف الفرق. وتعال شوف كنب إيفان — أريح من التلفون."
+        </div>
+        <div class="script-kurd">Raweste. Heke Şemî ji karê Yekşemê dijwartir e — Pirsgirêk te nîne. Pirsgirêk ew e ku roja xwe bi telefonê dest pê dikî. 10 deqeyên yekem rewşa te diyar dikin.</div>
+      </div>
+
+      <div class="script-block script-gold">
+        <div class="script-label" style="color:var(--gold)">
+          <i class="fa-solid fa-graduation-cap"></i> وجه تثقيفي — Rûyê Perwerdehî
+          <span class="chip chip-gold" style="font-size:9px">تيزر: 3 أولويات بس</span>
+        </div>
+        <div class="script-text">
+          "99% من الناس بتضيع أسبوعها. ليش؟ ما عندهم خطة. جيب ورقة. اكتب 3 أولويات للأسبوع بس. مش 10. بس 3. إذا خلصتهم أنت ربحت. الباقي بونص. زي ما في إيفان — 3 قطع في مكانها الصح تحول أي غرفة. مش محتاج كل شيء. محتاج الصح فقط."
+        </div>
+        <div class="script-kurd">99% ji mirovan hefteyên xwe winda dikin. Çima? Plan tune. Kaxezekê bîne. Tenê 3 pêşaniyên heftewarî binivîse.</div>
+      </div>
+
+      <div class="script-block script-green">
+        <div class="script-label" style="color:var(--green)">
+          <i class="fa-solid fa-fire"></i> وجه تحفيزي — Rûyê Teşvîkkar
+          <span class="chip chip-green" style="font-size:9px">تيزر: ما في وقت مثالي</span>
+        </div>
+        <div class="script-text">
+          "اللحظة اللي بتبطل فيها تقول 'بكرا' و'لما أفضى' — هي نفس اللحظة اللي حياتك بتتغير. ما في وقت مثالي. في قرار. زي ما ما في أثاث مثالي — في الأثاث الصح في وقته. تعال إيفان وخذ القرار هلق."
+        </div>
+        <div class="script-kurd">Kêliya ku 'sibê' û 'dema ku bêkar bibim' gotinê berdî — Heman kêliya jiyana te diguhure. Dema perfect tune. Biryar heye.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(26,86,219,.1);color:#64a4ff">
+      <i class="fa-solid fa-camera"></i>
+    </div>
+    <div class="card-title">سكريبتات الكواليس الحقيقية لإيفان</div>
+    <p class="card-kurd">Skrîptên Paşkewiyan ên Rastî yên Ivan</p>
+    <div class="card-body">
+
+      <div class="script-block script-red">
+        <div class="script-label" style="color:var(--red)">
+          <i class="fa-solid fa-tools"></i> تشريح الكنبة — Anatomy of a Sofa
+        </div>
+        <div class="script-text">
+          "(أيوب مع العامل يفتح كنبة) وقف شوف هون. ناس كثير يشترون كنب ويقولون 'ليش هبط بعد سنة؟'. الجواب هنا جوا. هاد إسفنج عادي رخيص — يهبط بعد شهرين. وهاد إسفنج عالي الكثافة لإيفان — يعيش 10 سنين ويرجع لشكله. الفرق 3 طبقات وهيكل زان. جرب بنفسك بإيفان."
+        </div>
+        <div class="script-kurd">(Ayub ligel karker kanepeyek vedike) Raweste bibîne. Gelek mirov kanepeyên xirêj dikirin û dibêjin "Çima piştî salekê dakete?" Bersiv li vir e navxweyê.</div>
+      </div>
+
+      <div class="script-block script-gold">
+        <div class="script-label" style="color:var(--gold)">
+          <i class="fa-solid fa-face-laugh"></i> الإشاعة: إيفان غالي — Gotebêjî: Ivan Biha ye
+        </div>
+        <div class="script-text">
+          "(أيوب يقلد صوت زبون) والله شفت نفس هالكنبة برا بنص السعر. (يعود لطبيعته) حقك تقول هيك لو كان الإسفنج عادي. (يسحب سحاب الوسادة) بس شوف الكثافة. (يقلب الطاولة) شوف التثبيت المخفي. شوف نوع الخشب. الرخيص سعره فيه ويهبط بعد شهرين. في إيفان أنت تدفع لـ 10 سنين راحة بال."
+        </div>
+        <div class="script-kurd">(Ayub dengê xerîdarekî teqlîd dike) Rastî heman kanepe li derve bi nîvê bihayê dît. (Vegere rewşa normal) Mafê te heye ku wiha bibêjî heke sfenc asayî be.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ==========================================================
+     ADVANCED IDEAS
+========================================================== -->
+<section id="sec-ideas">
+<div class="wrap">
+  <div class="sec-head rv">
+    <div class="sec-tag" style="color:var(--orange);border-color:rgba(245,158,11,.3)">
+      <i class="fa-solid fa-lightbulb"></i> أفكار متقدمة
+    </div>
+    <h2 class="sec-title">أفكار <span>غير تقليدية</span></h2>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:6px">السلاسل الـ 5 التي تجعل إيفان الرقم واحد</p>
+    <p class="sec-kurd">5 Rêzik ku Ivan bike jimareya yekem</p>
+    <div class="sec-divider" style="background:linear-gradient(90deg,var(--orange),var(--red),transparent)"></div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(245,158,11,.1);color:var(--orange)">
+      <i class="fa-solid fa-map-location-dot"></i>
+    </div>
+    <div class="card-title">سلسلة "الشارع الدهوكي" — المحتوى المحلي المخصص</div>
+    <p class="card-kurd">Rêzika "Kolana Dihokê" — Naveroka Herêmî ya Taybet</p>
+    <div class="card-body">
+      <p style="margin-bottom:12px">السر: التحدث عن بيوت ومناطق دهوك تحديداً لكي يشعر الزبون أنكم تفهمون احتياجاته.</p>
+      <ul class="num-list">
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,var(--orange),#d97706)">1</div>
+          <div class="num-text">
+            <strong>"ديواخانا" عصرية — Mêvanxaneya Nûjen</strong>
+            كيف تصمم غرفة استقبال تتسع للضيوف وتبدو فخمة ومودرن — ثقافة الضيافة في دهوك.
+            <div class="num-kurd">Çawa mêvanxaneya rûniştinê sêwirîne ku ji bo mêvanan berfireh be û bi xweşikî û modernnî xuya bike — çanda mêvanperwerî ya Dihokê.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,var(--orange),#d97706)">2</div>
+          <div class="num-text">
+            <strong>تحدي المساحات الصغيرة — Cihên Biçûk</strong>
+            "كيف تؤثث صالة شقتك لتبدو كفيلا؟" — قطع ذكية بتخزين داخلي وطاولات قابلة للطي.
+            <div class="num-kurd">"Çawa salona apartmana xwe bistirêjî ku mîna vîllayekê xuya bike?" — Perçeyên jîr bi hilanîna navxweyî û maseyên qatbûyî.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(239,68,68,.1);color:#ef6464">
+      <i class="fa-solid fa-flask"></i>
+    </div>
+    <div class="card-title">سلسلة "تدمير الخرافات" — إثبات الجودة بالأكشن</div>
+    <p class="card-kurd">Rêzika "Wêrankirina Xurafe" — Îspata Kalîteyê bi Çalakiyê</p>
+    <div class="card-body">
+      <p style="margin-bottom:12px">هذا النوع يجلب ملايين المشاهدات لأنه يعتمد على الصدمة والدليل القاطع.</p>
+      <ul class="num-list">
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,#3b82f6,#1a56db)">💧</div>
+          <div class="num-text">
+            <strong>The Spill Test — تيست الانسكاب</strong>
+            أيوب يسكب فنجان قهوة عمداً على القماش الذكي، ويمسحه بمنديل بحركة درامية سريعة. لا يتبقع. هذا الفيديو وحده = ملايين المشاهدات.
+            <div class="num-kurd">Ayub bi mebest kofeyekê li ser qumaşa jîr dirijonîne, û bi destmalekê bi livekeke dramatîk ya bilez wê paqij dike. Xal nagire. Ev vîdyo tenê = mîlyonan temaşevan.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706)">🪵</div>
+          <div class="num-text">
+            <strong>تشريح الكنب — Anatomy of a Sofa</strong>
+            لقطات سريعة لداخل كنبة مكشوفة. أيوب يقفز على الهيكل الخشبي ليثبت متانة الزان. العامل يضغط على الإسفنج ليري كيف يرتد فوراً.
+            <div class="num-kurd">Girtinên bilez ji hundirê kanepeyek vekirî. Ayub li ser çarçoveya darîn difire da cihêtiya Zaan îspat bike.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(100,160,255,.1);color:#64a0ff">
+      <i class="fa-solid fa-microphone"></i>
+    </div>
+    <div class="card-title">سلسلة ASMR الأثاث — الترند الصامت العالمي</div>
+    <p class="card-kurd">Rêzika ASMR ya Mêvanan — Trenda Bêdeng a Cîhanî</p>
+    <div class="card-body">
+      <p style="margin-bottom:12px">الجمهور في 2026 يعشق الفيديوهات المريحة التي تعتمد على الصوت عالي الجودة:</p>
+      <span class="highlight">
+        <strong>فيديو صامت تماماً (بدون كلام أيوب):</strong><br>
+        • صوت سحاب الوسادة<br>
+        • تمرير اليد على المخمل الناعم<br>
+        • صوت الطرق الخفيف على الخشب الصلب<br>
+        • صوت إغلاق الأدراج بنظام Soft-close الهيدروليك<br>
+        • هذا الفيديو يعطي إيحاءً بفخامة لا تقارن
+      </span>
+      <span class="kurd-note">Vîdyoya bêdeng bi tevahî (bê gotina Ayub) — Dengê kişandina balîf, ber bi qumaşa muxmel ve dest derbaz kirin, girtina kêşan bi pergala Soft-close ya Hydraulic.</span>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(16,185,129,.1);color:var(--green)">
+      <i class="fa-solid fa-trophy"></i>
+    </div>
+    <div class="card-title">تحديات المعرض — The Challenges</div>
+    <p class="card-kurd">Gêranên Nûmayişgehê — The Challenges</p>
+    <div class="card-body">
+      <ul class="num-list">
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,var(--green),#059669)">⏱️</div>
+          <div class="num-text">
+            <strong>تحدي الـ 60 ثانية — Gêrana 60 Saniyeyî</strong>
+            أيوب يحمل الكاميرا ويركض في المعرض ليجمع تصميم غرفة نوم كاملة قبل انتهاء العداد. مثير، سريع، يثبت التنوع.
+            <div class="num-kurd">Ayub kamera digire û di nûmayişgehê de direvê da sêwirana jûreya xewê ya temam berî qedandina jimêranê bikole.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,var(--purple),#5b21b6)">🙈</div>
+          <div class="num-text">
+            <strong>الاختبار الأعمى — The Blind Test</strong>
+            أيوب يغمض عينيه ويلمس أنواع مختلفة من الأقمشة والخشب ليخمن نوعها وسعرها. يثبت أن خاماتكم يمكن معرفتها باللمس.
+            <div class="num-kurd">Ayub çavên xwe dipêçe û celên cihêreng ên qumaş û dar dide dest da curê û bihayên wan texmîn bike bi destê xwe.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ==========================================================
+     ALGORITHM LAWS
+========================================================== -->
+<section id="sec-laws">
+<div class="wrap">
+  <div class="sec-head rv">
+    <div class="sec-tag" style="color:var(--red);border-color:rgba(177,18,22,.3)">
+      <i class="fa-solid fa-gavel"></i> قوانين لازم تعرفها
+    </div>
+    <h2 class="sec-title">قوانين <span>الخوارزمية</span></h2>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:6px">4 قوانين إجبارية لرفع المشاهدات — لا استثناءات</p>
+    <p class="sec-kurd">4 Yasayên Mecbûrî ji bo Bilindkirina Temaşevanan — Îstîsna tune</p>
+    <div class="sec-divider"></div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-body">
+      <div class="law-grid">
+        <div class="law-card">
+          <div class="law-num">01</div>
+          <div class="law-title">الـ Hook أول 2 ثانية</div>
+          <div class="law-body">
+            سؤال مذهل أو كلمة "وقف" أو رقم صادم أو مشهد مثير. الفيديو بدون Hook = ميت.
+          </div>
+          <div class="law-kurd">Pirsek ecêb an "raweste" an jimarek mişt an derfetek heyecanbar. Vîdyo bê Hook = mirî ye.</div>
+        </div>
+        <div class="law-card">
+          <div class="law-num">02</div>
+          <div class="law-title">تغيير بصري كل 3 ثوانٍ</div>
+          <div class="law-body">
+            نص يطلع على الشاشة أو تغيير لقطة أو Zoom In/Out. الخوارزمية تقيس معدل الاهتمام.
+          </div>
+          <div class="law-kurd">Nivîsek li ser ekranê an guherîna çarçoveyê an Zoom In/Out. Algorîtma rêjeya eleqeyê dipîve.</div>
+        </div>
+        <div class="law-card">
+          <div class="law-num">03</div>
+          <div class="law-title">3 تعليقات أول 5 دقائق</div>
+          <div class="law-body">
+            أيوب وألند وأنت تعلقوا فوراً بعد النشر. الخوارزمية تريد تفاعل سريع لتضخم الفيديو.
+          </div>
+          <div class="law-kurd">Ayub, Aland û tu yekser piştî weşandinê şîrove bikin. Algorîtma di dema 5 deqeyên yekem de pevçûna bilez dixwaze.</div>
+        </div>
+        <div class="law-card">
+          <div class="law-num">04</div>
+          <div class="law-title">نهاية تجلب متابعاً</div>
+          <div class="law-body">
+            أيوب يختم كل فيديو: "بكرا وجه أيوب لما... تابعني!" — الترقب يجلب المتابعة.
+          </div>
+          <div class="law-kurd">Ayub her vîdyoyê diqedîne: "Sibe rûyê Ayub dema... Minî şopîne!" — Meraq şopandinê tîne.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;padding:18px;background:rgba(177,18,22,.07);border:1px solid rgba(177,18,22,.2);border-radius:16px">
+        <h4 style="font-weight:900;margin-bottom:10px;font-size:14px"><i class="fa-solid fa-star" style="color:var(--gold);margin-left:6px"></i>قانون الكابشن الذهبي لإيفان</h4>
+        <div class="script-text" style="font-size:13px;background:var(--glass2);padding:12px;border-radius:10px;border:1px dashed var(--border2)">
+          كل كابشن ينتهي بـ: "أي قطعة بدك تشوفها بالتفصيل؟ اكتب اسمها بالتعليق — منيجي لعندك بإيفان دهوك"
+        </div>
+        <div style="font-size:10.5px;color:var(--text3);margin-top:8px;font-style:italic">Her kapsion bi vê dawî dibe: "Kîjan perçe dixwazî bi hûrgilî bibînî? Navê wê di şîroveyan de binivîse — Em li Ivan Dihokê li ba te tên"</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ==========================================================
+     PUBLISH PLAN
+========================================================== -->
+<section id="sec-publish">
+<div class="wrap">
+  <div class="sec-head rv">
+    <div class="sec-tag" style="color:var(--green);border-color:rgba(16,185,129,.3)">
+      <i class="fa-solid fa-rocket"></i> خطة النشر
+    </div>
+    <h2 class="sec-title">جدول <span>النشر اليومي</span></h2>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:6px">التوقيت المثالي لرفع المشاهدات — دقيقة بدقيقة</p>
+    <p class="sec-kurd">Dema maqûl ji bo bilindkirina temaşevanan — deqîqe bi deqîqe</p>
+    <div class="sec-divider" style="background:linear-gradient(90deg,var(--green),var(--blue),transparent)"></div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(16,185,129,.1);color:var(--green)">
+      <i class="fa-solid fa-clock"></i>
+    </div>
+    <div class="card-title">الجدول الزمني اليومي</div>
+    <p class="card-kurd">Nexşeya Wextî ya Rojane</p>
+    <div class="card-body">
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">⏰ الساعة 7:00 مساءً</div>
+          <div class="tl-title">نشر الريلز — Weşandina Reels</div>
+          <div class="tl-body">
+            أول سطر بالكابشن = نفس الـ Hook + 3 هاشتاقات: <span class="chip chip-red">#تطوير_الذات</span><span class="chip chip-gold">#30_وجه</span><span class="chip chip-green">#نصيحة_اليوم</span><br>
+            + استخدم صوت ترند على السوشيال ميديا.
+          </div>
+          <div class="tl-kurd">Rêza yekem a kapsionê = Heman Hook + 3 hashtag. + Dengê trend li ser medyaya civakî bikar bîne.</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">⏰ الساعة 7:05 مساءً</div>
+          <div class="tl-title">التعليق الأول — Şîroveya Yekem</div>
+          <div class="tl-body">
+            أيوب يكتب فوراً التعليق الأول: "أي وجه بيمثلك؟ 1 أو 2 أو 3؟"<br>
+            ألند وأنت تردون عليه خلال ثوانٍ. الخوارزمية تقيس هذه اللحظة.
+          </div>
+          <div class="tl-kurd">Ayub yekser şîroveya yekem dinivîse: "Kîjan rû te temsîl dike? 1 an 2 an 3?"</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">⏰ الساعة 9:00 مساءً</div>
+          <div class="tl-title">نشر الصورة المحسّنة — Weşandina Wêneya Baştirkirî</div>
+          <div class="tl-body">
+            الصورة بعد Gemini + قالب إيفان. الكابشن = جملة التيزر + "الفيديو الكامل بالريلز اللي قبله". التيزر القصير ينزل في الـ Story مع لينك للريلز.
+          </div>
+          <div class="tl-kurd">Wêne piştî Gemini + şablona Ivan. Kapsion = hevoka teaser + "Vîdyoya temam di Reels ya berê de". Teaser kurte di Story de bi girêdanê bo Reels dakeve.</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">📊 يومياً — Rojane</div>
+          <div class="tl-title">رفع صورة على Google Maps — Bilindkirina Wêneyê li Nexşeya Google</div>
+          <div class="tl-body">
+            كل صورة ممتازة يجهزها ألند → رفع نسخة منها فوراً على خريطة Google للمعرض. يرفع تقييم إيفان في البحث المحلي بشكل تراكمي.
+          </div>
+          <div class="tl-kurd">Her wêneyek mezin ku Aland amade dike → Yekser nusxeyek wê li Nexşeya Google ya nûmayişgehê bar bike.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(26,86,219,.1);color:#64a4ff">
+      <i class="fa-solid fa-layer-group"></i>
+    </div>
+    <div class="card-title">استراتيجية الصورة + فيديو معاً</div>
+    <p class="card-kurd">Stratejiaya Wêne + Vîdyo Ligel Hev</p>
+    <div class="card-body">
+      <p style="margin-bottom:14px;font-size:13px">هذه الاستراتيجية تستخدمها أكبر الشركات لـ"خداع" خوارزميات فيسبوك وإنستغرام:</p>
+      <ul class="num-list">
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,#e1306c,#f77737)">📸</div>
+          <div class="num-text">
+            <strong>منشور إنستغرام/فيسبوك — Nivîsara Instagram/Facebook</strong>
+            الصورة الاحترافية في الأعلى. الوصف: "جديدنا اليوم: [القطعة] — السعر: [كذا]". وأسفله: "اضغط على الفيديو لترى الجودة بكل تفاصيلها 👇"
+            <div class="num-kurd">Wêneya pîşeyî li jor. Danasîn: "Nûçeya me ya îro: [perçe] — Baha: [çend]"</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,#1877F2,#0d47a1)">💬</div>
+          <div class="num-text">
+            <strong>التعليق الأول = الفيديو — Şîroveya Yekem = Vîdyo</strong>
+            الفيديو القصير (ريلز) يوضع في التعليق الأول. الوصول (Reach) عالٍ بسبب الصورة + المشاهدات ترتفع بسبب الفيديو. ضربتان بحجر واحد.
+            <div class="num-kurd">Vîdyoya kurte (Reels) di şîroveya yekem de tê danîn. Gihîştinê (Reach) bilind e ji ber wêneyê + Temaşevan ji ber vîdyoyê bilind dibin.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ==========================================================
+     MANAGEMENT & RIGHTS
+========================================================== -->
+<section id="sec-mgmt">
+<div class="wrap">
+  <div class="sec-head rv">
+    <div class="sec-tag" style="color:var(--gold);border-color:rgba(212,175,55,.3)">
+      <i class="fa-solid fa-shield-halved"></i> إدارة وحقوق
+    </div>
+    <h2 class="sec-title">إدارة <span>التسويق والحقوق</span></h2>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:6px">حقوق النشر — حماية المحتوى — إدارة الفريق</p>
+    <p class="sec-kurd">Mafên Weşandinê — Parastina Naveroka — Birêvebirina Tîmê</p>
+    <div class="sec-divider" style="background:linear-gradient(90deg,var(--gold),var(--red),transparent)"></div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(212,175,55,.1);color:var(--gold)">
+      <i class="fa-solid fa-copyright"></i>
+    </div>
+    <div class="card-title">حقوق النشر والملكية الفكرية</div>
+    <p class="card-kurd">Mafên Weşandinê û Xweseriya Rewşenbîrî</p>
+    <div class="card-body">
+      <ul class="num-list">
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,var(--gold),#d97706)">©</div>
+          <div class="num-text">
+            <strong>© 2026 معرض إيفان — Ivan Showroom</strong>
+            جميع الفيديوهات والصور المنتجة ملك حصري لمعرض إيفان. لا يجوز لأي طرف إعادة النشر أو الاستخدام التجاري بدون إذن كتابي مسبق.
+            <div class="num-kurd">Hemû vîdyo û wêneyên hilberandî xwedaniya taybet a nûmayişgeha Ivan e. Tu alî nikare bêyî destûra nivîskî ya berê ji nû ve weşandina an karanîna bazirganî bike.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,#3b82f6,#1a56db)">🎵</div>
+          <div class="num-text">
+            <strong>الموسيقى والأصوات — Muzîk û Deng</strong>
+            استخدم فقط أصوات وموسيقى من مكتبات مرخصة (YouTube Audio Library, Epidemic Sound). الموسيقى غير المرخصة تسبب حذف الحساب.
+            <div class="num-kurd">Tenê dengên ji pirtûkxaneyên lîsanskirî (YouTube Audio Library, Epidemic Sound) bikar bîne. Muzîka bêlîsans sedema jêbirina hesabê dibe.</div>
+          </div>
+        </li>
+        <li class="num-item">
+          <div class="num-badge" style="background:linear-gradient(135deg,var(--green),#059669)">📁</div>
+          <div class="num-text">
+            <strong>أرشفة المحتوى — Arşîvkirina Naveroka</strong>
+            كل ملفات الخام (RAW) تُحفظ على قرص صلب خارجي + نسخة سحابية. لا تُحذف أي ملفات خام أبداً. قاعدة بيانات المعرض هي أصوله المستقبلية.
+            <div class="num-kurd">Hemû pelên xam (RAW) li ser dîska hişk a derve + nusxeya ewr têne hilanîn. Tu pelên xam tu carî neyên jêbirin.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(177,18,22,.1);color:var(--red)">
+      <i class="fa-solid fa-users-gear"></i>
+    </div>
+    <div class="card-title">خطة الاجتماع التحفيزي للفريق (5 دقائق)</div>
+    <p class="card-kurd">Nexşeya Civîna Teşvîkkarî ya Tîmê (5 Deqîqe)</p>
+    <div class="card-body">
+      <div class="script-block script-red">
+        <div class="script-label" style="color:var(--red)"><i class="fa-solid fa-bullhorn"></i> كلام المدير للفريق — قل هذا بالضبط</div>
+        <div class="script-text">
+          "يا شباب، شغلكم القديم ممتاز، لكن نحن في 2026 والمنافسة شرسة.
+          <br><br>
+          أيوب: أريدك تتحرك بالكاميرا، تضرب بيدك على الخشب لتبين قوته، تسكب قليلاً من الماء على القماش الذكي وتمسحه لتبين جودته. خليك طبيعي وقريب لقلب الناس.
+          <br><br>
+          ألند: أريد مونتاجاً يخطف العين. الكلمات تظهر على الشاشة، ولا يوجد ثانية واحدة مملة.
+          <br><br>
+          نحن لا نبيع أثاثاً يا شباب — نحن نبيع فخامة وراحة بال. وأريد هذا أن يظهر في كل ثانية تصورونها."
+        </div>
+        <div class="script-kurd">Xort, karê berê ya we pir baş e, lê em di 2026ê de ne û pêşbazî tund e. Ayub: Dixwazim tu bi kamerayê tevbigere, bi destê xwe li dar lêbixî da hişkiya wê nîşan bidî...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <div class="card-icon" style="background:rgba(16,185,129,.1);color:var(--green)">
+      <i class="fa-solid fa-chart-line"></i>
+    </div>
+    <div class="card-title">مؤشرات النجاح — KPIs</div>
+    <p class="card-kurd">Nîşaneyên Serkeftinê — KPIs</p>
+    <div class="card-body">
+      <table class="styled-table">
+        <thead>
+          <tr><th>المؤشر</th><th>الهدف الشهري</th><th>كيف تقيسه</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>المشاهدات<span class="td-kurd">Temaşevan</span></td>
+            <td style="color:var(--green);font-weight:800">100K+ لكل فيديو</td>
+            <td style="color:var(--text2)">Instagram Insights / TikTok Analytics</td>
+          </tr>
+          <tr>
+            <td>معدل الاحتفاظ<span class="td-kurd">Rêjeya Ragirtinê</span></td>
+            <td style="color:var(--gold);font-weight:800">60%+ لأول 30 ثانية</td>
+            <td style="color:var(--text2)">YouTube Studio / Reels Insights</td>
+          </tr>
+          <tr>
+            <td>التعليقات<span class="td-kurd">Şîrove</span></td>
+            <td style="color:var(--green);font-weight:800">50+ تعليق</td>
+            <td style="color:var(--text2)">نوعها مهم أكثر من عددها</td>
+          </tr>
+          <tr>
+            <td>الزوار للمعرض<span class="td-kurd">Serdanên nûmayişgehê</span></td>
+            <td style="color:var(--red);font-weight:800">+30% شهرياً</td>
+            <td style="color:var(--text2)">سأل الزبون "شفتكم على إنستغرام؟"</td>
+          </tr>
+          <tr>
+            <td>تقييم Google<span class="td-kurd">Nirxandina Google</span></td>
+            <td style="color:var(--gold);font-weight:800">4.8+ نجوم</td>
+            <td style="color:var(--text2)">Google Business Profile</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ==========================================================
+     FOOTER
+========================================================== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-logo rv">IVAN SHOWROOM</div>
+    <div class="footer-kurd rv">نûمایشگەها ئیڤان — دهوک، زرکا</div>
+    <div class="footer-chips rv">
+      <span class="chip chip-red"><i class="fa-solid fa-map-marker-alt"></i> دهوك — زركا</span>
+      <span class="chip chip-gold"><i class="fa-solid fa-store"></i> 8 طوابق أثاث</span>
+      <span class="chip chip-green"><i class="fa-solid fa-industry"></i> 3 معامل إنتاج</span>
+      <span class="chip chip-blue"><i class="fa-solid fa-clock"></i> 10 AM — 8:30 PM</span>
+      <span class="chip chip-purple"><i class="fa-solid fa-calendar-times"></i> الجمعة عطلة</span>
+    </div>
+    <div class="footer-line"></div>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:20px" class="rv">
+      <a href="https://www.instagram.com/ma3rd_ivan1" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f97316,#ec4899);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;transition:transform .2s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform=''"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@ma3rdivan1" style="width:40px;height:40px;border-radius:12px;background:#000;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;border:1px solid #333;transition:transform .2s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform=''"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="https://www.facebook.com/share/1BLDRvJGzr/" style="width:40px;height:40px;border-radius:12px;background:#1877F2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;transition:transform .2s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform=''"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://wa.me/9647511869710" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;transition:transform .2s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform=''"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+    <div class="footer-bottom rv">
+      <p style="margin-bottom:6px">دليل المحتوى الإبداعي الشامل لـ <strong>أيوب</strong> و<strong>ألند</strong></p>
+      <p style="margin-bottom:4px">Rêbernameya Naveroka Afirînerî ya Temam ji bo Ayub û Aland</p>
+      <p style="margin-top:12px">© <strong>2026</strong> معرض إيفان — Ivan Showroom — جميع الحقوق محفوظة</p>
+      <p style="font-size:10px;margin-top:4px;font-family:'Outfit',sans-serif">إدارة التسويق والمحتوى الرقمي — Digital Marketing & Content Management Division</p>
+      <p style="font-size:9.5px;margin-top:2px;color:var(--text3);font-style:italic">Birêvebirina Kirrûbirra û Beşa Rêveberiya Naveroka Dîjîtal</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ==========================================================
+     JAVASCRIPT
+========================================================== -->
+<script>
+/* PARTICLES */
+(function(){
+  const c = document.getElementById("cvs"), ctx = c.getContext("2d");
+  let W, H, pts = [];
+  const isMob = window.innerWidth < 600;
+  const N = isMob ? 35 : 70;
+
+  function resize(){ W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
+  resize(); window.addEventListener("resize", resize);
+
+  const dark = () => document.documentElement.classList.contains("dark");
+
+  class P {
+    constructor(){ this.reset(); }
+    reset(){
+      this.x = Math.random()*W; this.y = Math.random()*H;
+      this.r = Math.random()*1.3+.3;
+      this.vx = (Math.random()-.5)*.3; this.vy = (Math.random()-.5)*.3;
+      this.ph = Math.random()*Math.PI*2;
+    }
+    step(){
+      this.x+=this.vx; this.y+=this.vy;
+      if(this.x<0)this.x=W; if(this.x>W)this.x=0;
+      if(this.y<0)this.y=H; if(this.y>H)this.y=0;
+      this.ph+=.006;
+    }
+    get a(){ return Math.sin(this.ph)*.35+.65; }
+  }
+  for(let i=0;i<N;i++) pts.push(new P());
+
+  let aid = null;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const d = dark();
+    pts.forEach(p=>p.step());
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d2=dx*dx+dy*dy;
+        if(d2<110*110){
+          const dist=Math.sqrt(d2);
+          ctx.strokeStyle=`rgba(177,18,22,${(.44-dist/110)*(d?.12:.05)})`;
+          ctx.lineWidth=.45;
+          ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke();
+        }
+      }
+      const a=pts[i].a;
+      ctx.fillStyle=`rgba(177,18,22,${a*(d?.38:.16)})`;
+      ctx.beginPath(); ctx.arc(pts[i].x,pts[i].y,pts[i].r,0,Math.PI*2); ctx.fill();
+    }
+    aid = requestAnimationFrame(draw);
+  }
+  draw();
+  window._cpause = ()=>{ if(aid){ cancelAnimationFrame(aid); aid=null; } };
+  window._cresume = ()=>{ if(!aid) draw(); };
+})();
+
+/* THEME */
+function applyTheme(dark){
+  document.documentElement.classList.toggle("dark", dark);
+  document.getElementById("moonI").style.display = dark?"":"none";
+  document.getElementById("sunI").style.display = dark?"none":"";
+  localStorage.setItem("ivan-guide-th", dark?"dark":"light");
+}
+function toggleTheme(){ applyTheme(!document.documentElement.classList.contains("dark")); }
+(function(){
+  const s = localStorage.getItem("ivan-guide-th");
+  applyTheme(s ? s==="dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
+})();
+
+/* NAV */
+function openNav(){
+  document.getElementById("nav").classList.add("open");
+  document.getElementById("navOv").classList.add("on");
+  document.body.style.overflow="hidden";
+  if(window._cpause) window._cpause();
+}
+function closeNav(){
+  document.getElementById("nav").classList.remove("open");
+  document.getElementById("navOv").classList.remove("on");
+  document.body.style.overflow="";
+  if(window._cresume) window._cresume();
+}
+function goTo(id){
+  closeNav();
+  setTimeout(()=>{
+    const el = document.querySelector(id);
+    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  }, 320);
+}
+
+/* SCROLL REVEAL */
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add("vis");
+      ro.unobserve(e.target);
+    }
+  });
+},{threshold:.08});
+document.querySelectorAll(".rv,.rv2,.card,.sched-card,.law-card").forEach(el=>ro.observe(el));
+
+/* DESKTOP 3D TILT — only for large cards */
+if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.querySelectorAll(".card").forEach(card=>{
+    card.addEventListener("mousemove",e=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX-r.left)/r.width-.5;
+      const y = (e.clientY-r.top)/r.height-.5;
+      card.style.transform=`perspective(1000px) rotateX(${y*-5}deg) rotateY(${x*5}deg) translateY(-4px) scale(1.01)`;
+    });
+    card.addEventListener("mouseleave",()=>{ card.style.transform=""; });
+  });
+}
+</script>
+</body>
+</html>
